@@ -1,0 +1,395 @@
+<!doctype html>
+<html dir="rtl" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Scopo | Recipe Dashboard</title>
+        <link rel="stylesheet" href="./assets/css/app.min.css" />
+    </head>
+
+    <body>
+        <!-- app-header -->
+        <div class="app-header sticky-top">
+            <div class="container-fluid">
+                <div class="app-header-row">
+                    <div class="app-header__column">
+                        <div class="app-header__brand d-lg-block">
+                            <img width="58px" src="./assets/img/logo.svg" alt />
+                        </div>
+
+                        <button
+                            class="btn menu d-lg-none"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#app-drawer"
+                            aria-controls="staticBackdrop"
+                        >
+                            <img class="rounded-pill me-2" width="24px" src="./logo.svg" alt />
+                            <span class="material-symbols-rounded">menu</span>
+                        </button>
+                    </div>
+                    <div class="app-header__column">
+                        <button class="btn menu">
+                            <svg width="20px" height="20px" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <title>70 Basic icons by Xicons.co</title>
+                                <path d="M1,18.42L22.46,44.16a2,2,0,0,0,3.07,0L47,18.42H1Z" fill="#299acc" />
+                                <path
+                                    d="M36.6,3.42H11.4A4,4,0,0,0,7.87,5.53L1,18.42H47L40.13,5.53A4,4,0,0,0,36.6,3.42Z"
+                                    fill="#38b1e7"
+                                />
+                                <path d="M22.08,43.38L15,18.42H33l-7.08,25A2,2,0,0,1,22.08,43.38Z" fill="#61c0ea" />
+                                <polygon points="33 18.42 15 18.42 14 3.42 34 3.42 33 18.42" fill="#89d0ef" />
+                            </svg>
+                            <span class="ms-1">ارتقا به نسخه طلایی</span>
+                        </button>
+                        <div class="dropdown ms-3">
+                            <button
+                                class="icon-btn dropdown-toggle"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >
+                                <span class="material-symbols-rounded">more_vert</span>
+                                <span class="icon-btn__ripple"></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">cloud_download</span>
+                                        <span>پشتیبانی</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">backup</span>
+                                        <span>بازگردانی</span>
+                                    </a>
+                                </li>
+                                <li class="dropdown-divider"></li>
+                                <li>
+                                    <a
+                                        class="dropdown-item"
+                                        data-bs-toggle="offcanvas"
+                                        data-bs-target="#appOffcanvas-option"
+                                        aria-controls="appOffcanvas-option"
+                                        href="#"
+                                    >
+                                        <span class="material-symbols-rounded">settings</span>
+                                        <span>تنظیمات</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- container-fluid -->
+        <div class="container-fluid">
+            <div class="row">
+                <!-- app sidebar -->
+                <div id="app-drawer_box" class="col-auto p-0">
+                    <!-- app-drawer -->
+                    <div
+                        id="app-drawer"
+                        class="offcanvas offcanvas-start ms-2"
+                        tabindex="-1"
+                        aria-labelledby="staticBackdropLabel"
+                    >
+                        <div class="offcanvas-header">
+                            <img class="rounded-pill mx-auto d-lg-none" width="90px" src="./logo.svg" alt />
+                        </div>
+                        <div class="offcanvas-body">
+                            <div class="list-group">
+                                <!-- ُStart -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">jamboard_kiosk</span>
+                                    <span class="app-drawer_text ms-2">میز کار</span>
+                                </a>
+
+                                <!-- Explore -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">explore</span>
+                                    <span class="app-drawer_text ms-2">کاوش</span>
+                                </a>
+
+                                <!-- REcipes -->
+                                <a
+                                    class="list-group-item has-sub collapsed"
+                                    data-bs-toggle="collapse"
+                                    href="#collapseRecipes"
+                                    role="button"
+                                    aria-expanded="false"
+                                    aria-controls="collapseRecipes"
+                                >
+                                    <span class="app-drawer_icon material-symbols-rounded">icecream</span>
+                                    <span class="app-drawer_text ms-2">دستورات</span>
+                                    <span class="expand_more material-symbols-rounded md-18 ms-lg-auto">
+                                        expand_more
+                                    </span>
+                                </a>
+                                <div class="collapse list-group-subitem" id="collapseRecipes">
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded">icecream</span>
+                                        <span class="app-drawer_text ms-2">همه</span>
+                                    </a>
+                                    <a href="#" class="list-group-item active">
+                                        <span class="app-drawer_icon material-symbols-rounded">thumb_up</span>
+                                        <span class="app-drawer_text ms-2">اماده</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded">balance</span>
+                                        <span class="app-drawer_text ms-2">پیشنویس</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded">glass_cup</span>
+                                        <span class="app-drawer_text ms-2">بیس ها</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded">apps_plus</span>
+                                        <span class="app-drawer_text ms-2">قالب ها</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded">delete</span>
+                                        <span class="app-drawer_text ms-2">سطل زباله</span>
+                                    </a>
+                                </div>
+
+                                <!-- ingredients -->
+                                <a
+                                    class="list-group-item has-sub collapsed"
+                                    data-bs-toggle="collapse"
+                                    href="#collapseProduct"
+                                    role="button"
+                                    aria-expanded="false"
+                                    aria-controls="collapseProduct"
+                                >
+                                    <span class="app-drawer_icon material-symbols-rounded">grocery</span>
+                                    <span class="app-drawer_text ms-2">افزودنی ها</span>
+                                    <span class="expand_more material-symbols-rounded md-18 ms-lg-auto">
+                                        expand_more
+                                    </span>
+                                </a>
+                                <div class="collapse list-group-subitem" id="collapseProduct">
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">nutrition</span>
+                                        <span class="app-drawer_text ms-2">همه</span>
+                                    </a>
+                                    <a href="#" class="list-group-item active">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">
+                                            cloud_download
+                                        </span>
+                                        <span class="app-drawer_text ms-2">وارد شده</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">nutrition</span>
+                                        <span class="app-drawer_text ms-2">افزودنی های من</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">box_add</span>
+                                        <span class="app-drawer_text ms-2">پکیج افزودنی</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">price_change</span>
+                                        <span class="app-drawer_text ms-2">بروزرسانی قیمت</span>
+                                    </a>
+                                </div>
+
+                                <!-- Allergens -->
+                                <a
+                                    class="list-group-item has-sub collapsed"
+                                    data-bs-toggle="collapse"
+                                    href="#collapseAllergens"
+                                    role="button"
+                                    aria-expanded="false"
+                                    aria-controls="collapseAllergens"
+                                >
+                                    <span class="app-drawer_icon material-symbols-rounded">grocery</span>
+                                    <span class="app-drawer_text ms-2">مواد و آلرژن‌ها</span>
+                                    <span class="expand_more material-symbols-rounded md-18 ms-md-auto">
+                                        expand_more
+                                    </span>
+                                </a>
+                                <div class="collapse list-group-subitem" id="collapseAllergens">
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">book</span>
+                                        <span class="app-drawer_text ms-2">فایل PDF ثبت برچسب‌ها</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">book</span>
+                                        <span class="app-drawer_text ms-2">ثبت دیجیتال برچسب‌ها</span>
+                                    </a>
+                                </div>
+
+                                <!-- account -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">account_circle</span>
+                                    <!-- <span class="app-drawer_icon material-icons-two-tone">account_circle</span> -->
+                                    <span class="app-drawer_text ms-2">حساب من</span>
+                                </a>
+
+                                <!-- category -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">folder_open</span>
+                                    <span class="app-drawer_text ms-2">دسته بندی</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">group_search</span>
+                                    <span class="app-drawer_text ms-2">کاربران</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">calculate</span>
+                                    <span class="app-drawer_text ms-2">ماشین حساب ها</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">medical_services</span>
+                                    <span class="app-drawer_text ms-2">مشاور</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">account_balance_wallet</span>
+                                    <span class="app-drawer_text ms-2">پرداخت</span>
+                                </a>
+                                <a href="#" class="list-group-item mb-0">
+                                    <span class="app-drawer_icon material-symbols-rounded">school</span>
+                                    <span class="app-drawer_text ms-2">آموزش</span>
+                                </a>
+                                <hr />
+
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">door_open</span>
+                                    <span class="app-drawer_text ms-2">خروج</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <!-- trial-banner -->
+                    <div class="trial-banner">
+                        <button
+                            type="button"
+                            class="trial-banner__close"
+                            ng-click="trialBanner.closed=true"
+                            aria-label="Close"
+                        >
+                            <span class="material-symbols-rounded">close_small</span>
+                        </button>
+                        <div class="trial-banner__icon" aria-hidden="true">
+                            <span class="material-symbols-rounded md-48">crown</span>
+                        </div>
+                        <div class="trial-banner__main">
+                            <small class="trial-banner__eyebrow ng-binding">نسخه آزمایشی</small>
+                            <h3>شما از نسخه آزمایشی استفاده می‌کنید.</h3>
+                            <p>
+                                می‌توانید همچنان از برنامه استفاده کنید به مدتِ
+                                <strong class="trial-banner__days ng-binding">۶ روز</strong>
+                            </p>
+                        </div>
+                        <div class="trial-banner__actions">
+                            <a ng-if="me('APP_PORTAL')=='INTELIGELATO'" href="#" class="btn trial-banner__buy">
+                                <span class="material-symbols-rounded">shopping_cart</span>
+                                خرید نسخه کامل
+                                <span class="material-symbols-rounded">arrow_left_alt</span>
+                            </a>
+
+                            <small>سریع، امن و با امکانات بیشتر.</small>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="card bg-white rounded-4 shadow-sm border-0 mb-3">
+                                <div class="card-body">
+                                    <div class="App-list Two_Before_Avatar_After_icon">
+                                        <div class="Avatar lg bg-pink bg-opacity-25">
+                                            <span class="material-symbols-rounded md-48 text-pink">icecream</span>
+                                        </div>
+                                        <div class="Title">
+                                            <h6 class="subtitle1">دستورات</h6>
+                                            <span class="body2">
+                                                دستورهای آماده را مرور کنید و آن‌ها را در پوشه‌های جداگانه سازمان‌دهی
+                                                کنید.
+                                            </span>
+                                        </div>
+                                        <a href="#" class="Action bg-pink bg-opacity-25">
+                                            <span class="material-symbols-rounded text-pink">chevron_left</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-white rounded-4 shadow-sm border-0 mb-3">
+                                <div class="card-body">
+                                    <div class="App-list Two_Before_Avatar_After_icon">
+                                        <div class="Avatar lg bg-purple bg-opacity-25">
+                                            <span class="material-symbols-rounded md-48 text-purple">balance</span>
+                                        </div>
+                                        <div class="Title">
+                                            <h6 class="subtitle1">پیشنویس ها</h6>
+                                            <span class="body2">
+                                                روی دستورهایی که نیاز به اصلاح و بهبود دارند کار کنید ایده‌های خود را
+                                                ذخیره کنید و هر زمان خواستید دوباره به آن‌ها مراجعه کنید
+                                            </span>
+                                        </div>
+                                        <a href="#" class="Action bg-purple bg-opacity-25">
+                                            <span class="material-symbols-rounded text-purple">chevron_left</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-white rounded-4 shadow-sm border-0 mb-3">
+                                <div class="card-body">
+                                    <div class="App-list Two_Before_Avatar_After_icon">
+                                        <div class="Avatar lg bg-pink bg-opacity-25">
+                                            <span class="material-symbols-rounded md-48 text-pink">icecream</span>
+                                        </div>
+                                        <div class="Title">
+                                            <h6 class="subtitle1">دستورات</h6>
+                                            <span class="body2">
+                                                دستورهای آماده را مرور کنید و آن‌ها را در پوشه‌های جداگانه سازمان‌دهی
+                                                کنید. برای تهیه بستنی بعدی خود، دوباره به ایده‌های امتحان‌شده و موفق
+                                                قبلی‌تان مراجعه کنید
+                                            </span>
+                                        </div>
+                                        <a href="#" class="Action bg-pink bg-opacity-25">
+                                            <span class="material-symbols-rounded text-pink">chevron_left</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="card bg-white rounded-4 shadow-sm border-0 mb-3">
+                                <div class="card-body">
+                                    <div class="App-list Two_Before_Avatar_After_icon">
+                                        <div class="Avatar lg bg-pink bg-opacity-25">
+                                            <span class="material-symbols-rounded md-48 text-pink">icecream</span>
+                                        </div>
+                                        <div class="Title">
+                                            <h6 class="subtitle1">دستورات</h6>
+                                            <span class="body2">
+                                                دستورهای آماده را مرور کنید و آن‌ها را در پوشه‌های جداگانه سازمان‌دهی
+                                                کنید. برای تهیه بستنی بعدی خود، دوباره به ایده‌های امتحان‌شده و موفق
+                                                قبلی‌تان مراجعه کنید
+                                            </span>
+                                        </div>
+                                        <a href="#" class="Action bg-pink bg-opacity-25">
+                                            <span class="material-symbols-rounded text-pink">chevron_left</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- # load bootstrap js -->
+        <script src="./assets/js/bootstrap.bundle.min.js"></script>
+        <script src="./assets/js/app.js"></script>
+    </body>
+</html>

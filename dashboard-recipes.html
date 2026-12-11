@@ -1,0 +1,2146 @@
+<!doctype html>
+<html dir="rtl" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Scopo | Recipe Dashboard</title>
+        <link rel="stylesheet" href="./assets/css/app.min.css" />
+    </head>
+
+    <body>
+        <!-- app-header -->
+        <div class="app-header sticky-top">
+            <div class="container-fluid">
+                <div class="app-header-row">
+                    <div class="app-header__column">
+                        <div class="app-header__brand d-md-block">
+                            <img width="58px" src="./assets/img/logo.svg" alt />
+                        </div>
+
+                        <button
+                            class="btn menu d-md-none"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#app-drawer"
+                            aria-controls="staticBackdrop"
+                        >
+                            <img class="rounded-pill me-2" width="24px" src="./logo.svg" alt />
+                            <span class="material-symbols-rounded">menu</span>
+                        </button>
+                    </div>
+                    <div class="app-header__column">
+                        <button class="btn menu">
+                            <svg width="20px" height="20px" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <title>70 Basic icons by Xicons.co</title>
+                                <path d="M1,18.42L22.46,44.16a2,2,0,0,0,3.07,0L47,18.42H1Z" fill="#299acc" />
+                                <path
+                                    d="M36.6,3.42H11.4A4,4,0,0,0,7.87,5.53L1,18.42H47L40.13,5.53A4,4,0,0,0,36.6,3.42Z"
+                                    fill="#38b1e7"
+                                />
+                                <path d="M22.08,43.38L15,18.42H33l-7.08,25A2,2,0,0,1,22.08,43.38Z" fill="#61c0ea" />
+                                <polygon points="33 18.42 15 18.42 14 3.42 34 3.42 33 18.42" fill="#89d0ef" />
+                            </svg>
+                            <span class="ms-1">ارتقا به نسخه طلایی</span>
+                        </button>
+                        <div class="dropdown ms-3">
+                            <button
+                                class="icon-btn dropdown-toggle"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >
+                                <span class="material-symbols-rounded">more_vert</span>
+                                <span class="icon-btn__ripple"></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">cloud_download</span>
+                                        <span>پشتیبانی</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">backup</span>
+                                        <span>بازگردانی</span>
+                                    </a>
+                                </li>
+                                <li class="dropdown-divider"></li>
+                                <li>
+                                    <a
+                                        class="dropdown-item"
+                                        data-bs-toggle="offcanvas"
+                                        data-bs-target="#appOffcanvas-option"
+                                        aria-controls="appOffcanvas-option"
+                                        href="#"
+                                    >
+                                        <span class="material-symbols-rounded">settings</span>
+                                        <span>تنظیمات</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- container-fluid -->
+        <div class="container-fluid">
+            <div class="row">
+                <div id="app-drawer_box" class="col-auto p-0">
+                    <!-- app-drawer -->
+                    <div
+                        id="app-drawer"
+                        class="offcanvas offcanvas-start ms-2"
+                        tabindex="-1"
+                        aria-labelledby="staticBackdropLabel"
+                    >
+                        <div class="offcanvas-header">
+                            <img class="rounded-pill mx-auto d-md-none" width="90px" src="./logo.svg" alt />
+                        </div>
+                        <div class="offcanvas-body">
+                            <div class="list-group">
+                                <!-- ُStart -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">jamboard_kiosk</span>
+                                    <span class="app-drawer_text ms-2">میز کار</span>
+                                </a>
+
+                                <!-- Explore -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">explore</span>
+                                    <span class="app-drawer_text ms-2">کاوش</span>
+                                </a>
+
+                                <!-- REcipes -->
+                                <a
+                                    class="list-group-item has-sub collapsed"
+                                    data-bs-toggle="collapse"
+                                    href="#collapseRecipes"
+                                    role="button"
+                                    aria-expanded="false"
+                                    aria-controls="collapseRecipes"
+                                >
+                                    <span class="app-drawer_icon material-symbols-rounded">icecream</span>
+                                    <span class="app-drawer_text ms-2">دستورات</span>
+                                    <span class="expand_more material-symbols-rounded md-18 ms-md-auto">
+                                        expand_more
+                                    </span>
+                                </a>
+                                <div class="collapse list-group-subitem" id="collapseRecipes">
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded">icecream</span>
+                                        <span class="app-drawer_text ms-2">همه</span>
+                                    </a>
+                                    <a href="#" class="list-group-item active">
+                                        <span class="app-drawer_icon material-symbols-rounded">thumb_up</span>
+                                        <span class="app-drawer_text ms-2">اماده</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded">balance</span>
+                                        <span class="app-drawer_text ms-2">پیشنویس</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded">glass_cup</span>
+                                        <span class="app-drawer_text ms-2">بیس ها</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded">apps_plus</span>
+                                        <span class="app-drawer_text ms-2">قالب ها</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded">delete</span>
+                                        <span class="app-drawer_text ms-2">سطل زباله</span>
+                                    </a>
+                                </div>
+
+                                <!-- ingredients -->
+                                <a
+                                    class="list-group-item has-sub collapsed"
+                                    data-bs-toggle="collapse"
+                                    href="#collapseProduct"
+                                    role="button"
+                                    aria-expanded="false"
+                                    aria-controls="collapseProduct"
+                                >
+                                    <span class="app-drawer_icon material-symbols-rounded">grocery</span>
+                                    <span class="app-drawer_text ms-2">افزودنی ها</span>
+                                    <span class="expand_more material-symbols-rounded md-18 ms-md-auto">
+                                        expand_more
+                                    </span>
+                                </a>
+                                <div class="collapse list-group-subitem" id="collapseProduct">
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">nutrition</span>
+                                        <span class="app-drawer_text ms-2">همه</span>
+                                    </a>
+                                    <a href="#" class="list-group-item active">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">
+                                            cloud_download
+                                        </span>
+                                        <span class="app-drawer_text ms-2">وارد شده</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">nutrition</span>
+                                        <span class="app-drawer_text ms-2">افزودنی های من</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">box_add</span>
+                                        <span class="app-drawer_text ms-2">پکیج افزودنی</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">price_change</span>
+                                        <span class="app-drawer_text ms-2">بروزرسانی قیمت</span>
+                                    </a>
+                                </div>
+
+                                <!-- Allergens -->
+                                <a
+                                    class="list-group-item has-sub collapsed"
+                                    data-bs-toggle="collapse"
+                                    href="#collapseAllergens"
+                                    role="button"
+                                    aria-expanded="false"
+                                    aria-controls="collapseAllergens"
+                                >
+                                    <span class="app-drawer_icon material-symbols-rounded">grocery</span>
+                                    <span class="app-drawer_text ms-2">مواد و آلرژن‌ها</span>
+                                    <span class="expand_more material-symbols-rounded md-18 ms-md-auto">
+                                        expand_more
+                                    </span>
+                                </a>
+                                <div class="collapse list-group-subitem" id="collapseAllergens">
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">book</span>
+                                        <span class="app-drawer_text ms-2">فایل PDF ثبت برچسب‌ها</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">book</span>
+                                        <span class="app-drawer_text ms-2">ثبت دیجیتال برچسب‌ها</span>
+                                    </a>
+                                </div>
+
+                                <!-- account -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">account_circle</span>
+                                    <!-- <span class="app-drawer_icon material-icons-two-tone">account_circle</span> -->
+                                    <span class="app-drawer_text ms-2">حساب من</span>
+                                </a>
+
+                                <!-- category -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">folder_open</span>
+                                    <span class="app-drawer_text ms-2">دسته بندی</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">group_search</span>
+                                    <span class="app-drawer_text ms-2">کاربران</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">calculate</span>
+                                    <span class="app-drawer_text ms-2">ماشین حساب ها</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">medical_services</span>
+                                    <span class="app-drawer_text ms-2">مشاور</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">account_balance_wallet</span>
+                                    <span class="app-drawer_text ms-2">پرداخت</span>
+                                </a>
+                                <a href="#" class="list-group-item mb-0">
+                                    <span class="app-drawer_icon material-symbols-rounded">school</span>
+                                    <span class="app-drawer_text ms-2">آموزش</span>
+                                </a>
+                                <hr />
+
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">door_open</span>
+                                    <span class="app-drawer_text ms-2">خروج</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <!-- <div class="recipe-data-card my-2 p-2">
+                    Lorem ipsum dolor sit amet, consectetur adipisicing elit. sunt, praesentium earum quis odio facilis repellat?
+
+                </div> -->
+
+                    <!-- // search recipe -->
+                    <div class="searchBox">
+                        <input class="form-control form-control-lg" type="search" placeholder="جستجو ..." />
+                        <span
+                            class="icon material-symbols-rounded position-absolute start-0 top-50 translate-middle ms-4"
+                        >
+                            search
+                        </span>
+
+                        <div class="dropdown ms-3">
+                            <button
+                                class="icon-btn dropdown-toggle"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >
+                                <span class="material-symbols-rounded">instant_mix</span>
+                                <span class="icon-btn__ripple"></span>
+                            </button>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <h6 class="dropdown-header">فیلتر دستورات</h6>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item active" href="#">
+                                        <span class="material-symbols-rounded">icecream</span>
+                                        <span>همه دستورات</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">icecream</span>
+                                        <span>بستنی</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">icecream</span>
+                                        <span>جلاتو</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">icecream</span>
+                                        <span>سوربتو</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">icecream</span>
+                                        <span>وگن</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">icecream</span>
+                                        <span>سافت سرو</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">icecream</span>
+                                        <span>دیگر</span>
+                                    </a>
+                                </li>
+
+                                <li class="dropdown-divider"></li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">favorite</span>
+                                        <span>علاقه مندی ها</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- starts card -->
+                    <div class="row">
+                        <!-- cards -->
+                        <div
+                            class="col-lg-6 mb-3"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#recipeOffcanvas-option"
+                            aria-controls="recipeOffcanvas-option"
+                        >
+                            <div class="list-group">
+                                <a href="#" class="list-group-item align-items-start">
+                                    <span class="bg-blue bg-opacity-50 icon-btn flex-shrink-0 rounded-pill me-3">
+                                        F
+                                    </span>
+                                    <div>
+                                        <h6 class="text-primary">فیور دی لاته</h6>
+                                        <p class="small text-muted line-clamp-2 mt-1">
+                                            لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از
+                                            طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که
+                                            لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف
+                                            بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و
+                                            آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت
+                                            بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در
+                                            زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود
+                                            در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل
+                                            حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی
+                                            اساسا مورد استفاده قرار گیرد.
+                                        </p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- cards -->
+                        <div
+                            class="col-lg-6 mb-3"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#recipeOffcanvas-option"
+                            aria-controls="recipeOffcanvas-option"
+                        >
+                            <div class="list-group">
+                                <a href="#" class="list-group-item align-items-start">
+                                    <span class="bg-brown bg-opacity-50 icon-btn flex-shrink-0 rounded-pill me-3">
+                                        C
+                                    </span>
+                                    <div>
+                                        <h6 class="text-primary">شکلات تلخ</h6>
+                                        <p class="small text-muted line-clamp-2 mt-1">
+                                            لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از
+                                            طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که
+                                            لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف
+                                            بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و
+                                            آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت
+                                            بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در
+                                            زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود
+                                            در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل
+                                            حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی
+                                            اساسا مورد استفاده قرار گیرد.
+                                        </p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- cards -->
+                        <div
+                            class="col-lg-6 mb-3"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#recipeOffcanvas-option"
+                            aria-controls="recipeOffcanvas-option"
+                        >
+                            <div class="list-group">
+                                <a href="#" class="list-group-item align-items-start">
+                                    <span class="bg-yellow bg-opacity-50 icon-btn flex-shrink-0 rounded-pill me-3">
+                                        S
+                                    </span>
+                                    <div>
+                                        <h6 class="text-primary">سوربت لیمو</h6>
+                                        <p class="small text-muted line-clamp-2 mt-1">
+                                            لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از
+                                            طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که
+                                            لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف
+                                            بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و
+                                            آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت
+                                            بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در
+                                            زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود
+                                            در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل
+                                            حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی
+                                            اساسا مورد استفاده قرار گیرد.
+                                        </p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- cards -->
+                        <div
+                            class="col-lg-6 mb-3"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#recipeOffcanvas-option"
+                            aria-controls="recipeOffcanvas-option"
+                        >
+                            <div class="list-group">
+                                <a href="#" class="list-group-item align-items-start">
+                                    <span class="bg-red bg-opacity-50 icon-btn flex-shrink-0 rounded-pill me-3">B</span>
+                                    <div>
+                                        <h6 class="text-primary">سوربت شاتوت</h6>
+                                        <p class="small text-muted line-clamp-2 mt-1">
+                                            لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده از
+                                            طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که
+                                            لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای متنوع با هدف
+                                            بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه درصد گذشته حال و
+                                            آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با نرم افزارها شناخت
+                                            بیشتری را برای طراحان رایانه ای علی الخصوص طراحان خلاقی، و فرهنگ پیشرو در
+                                            زبان فارسی ایجاد کرد، در این صورت می توان امید داشت که تمام و دشواری موجود
+                                            در ارائه راهکارها، و شرایط سخت تایپ به پایان رسد و زمان مورد نیاز شامل
+                                            حروفچینی دستاوردهای اصلی، و جوابگوی سوالات پیوسته اهل دنیای موجود طراحی
+                                            اساسا مورد استفاده قرار گیرد.
+                                        </p>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- end row -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Option Recipe offcanvas -->
+        <div
+            class="offcanvas offcanvas-bottom full-height"
+            tabindex="-1"
+            id="recipeOffcanvas-option"
+            data-bs-backdrop="static"
+            aria-labelledby="recipeOffcanvas-optionLabel"
+        >
+            <div class="offcanvas-header">
+                <h6 class="offcanvas-header_text text-truncate text-primary">شکلات تلخ</h6>
+
+                <button data-bs-dismiss="offcanvas" aria-label="Close" class="btn rounded-pill">
+                    <span>انجام شد</span>
+                    <span class="btn__ripple"></span>
+                </button>
+            </div>
+            <div class="offcanvas-body">
+                <!-- start Production button -->
+                <div class="d-grid mb-3">
+                    <button class="btn btn-lg btn-purple btn-luxury btn-shadow rounded-4 mb-3">
+                        <span class="me-2">شروع تولید</span>
+                        <span class="material-symbols-rounded">arrow_back_2</span>
+                        <span class="btn-shine"></span>
+                        <span class="highlight"></span>
+                    </button>
+                </div>
+
+                <!-- item list -->
+
+                <div class="list-group mb-4">
+                    <a
+                        href="#"
+                        class="list-group-item"
+                        aria-current="true"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#recipeOffcanvas-option__properties"
+                        aria-controls="recipeOffcanvas-option__properties"
+                    >
+                        <span class="icon material-symbols-rounded bg-gradient-green">settings</span>
+                        <span>پیکربندی</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+
+                    <a
+                        href="#"
+                        class="list-group-item"
+                        aria-current="true"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#edit-recipe"
+                        aria-controls="edir-recipe"
+                    >
+                        <span class="icon material-symbols-rounded bg-gradient-purple">edit</span>
+                        <span>ویرایش دستور</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-red">delete</span>
+                        <span>حذف دستور</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a
+                        href="#"
+                        class="list-group-item"
+                        aria-current="true"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#recipeOffcanvas-option__duplicate"
+                        aria-controls="recipeOffcanvas-option__duplicate"
+                    >
+                        <span class="icon material-symbols-rounded bg-gradient-cyan">content_copy</span>
+                        <span>تکرار دستور</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon bg-gradient-navy material-symbols-rounded">favorite</span>
+                        <span>اضافه به علاقه مندی ها</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-gray">history</span>
+                        <span>تاریخچه تغییرات</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-navy">lock</span>
+                        <span>قفل کردن دستور</span>
+                        <span class="badge text-bg-orange ms-3">جدید</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-pink">print</span>
+                        <span>چاپ دستور</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-violet">share</span>
+                        <span>اشتراک گذاری</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-mint">support_agent</span>
+                        <span>ارسال جهت مشاوره</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a
+                        href="#"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#recipeOffcanvas-option__savetoingrident"
+                        aria-controls="recipeOffcanvas-option__savetoingrident"
+                        class="list-group-item"
+                        aria-current="true"
+                    >
+                        <span class="icon bg-gradient-primary material-symbols-rounded">save</span>
+                        <span>دستور را بعنوان افزودنی ذخیره کنید</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon bg-gradient-yellow material-symbols-rounded">fact_check</span>
+                        <span>حقایق تغذیه</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item nothover" aria-current="true">
+                        <span>وزن مخلوط</span>
+                        <span class="ms-auto">1300 گرم</span>
+                    </a>
+                    <a href="#" class="list-group-item nothover" aria-current="true">
+                        <span>افزودنی ها</span>
+                        <span class="ms-auto">7</span>
+                    </a>
+                    <a href="#" class="list-group-item nothover" aria-current="true">
+                        <span>دسته بندی</span>
+                        <span class="ms-auto">جلاتو</span>
+                    </a>
+                    <a href="#" class="list-group-item nothover" aria-current="true">
+                        <span>برچسپ</span>
+                        <span class="ms-auto ps-3 text-truncate">
+                            <span class="badge rounded-pill bg-purple text-body bg-opacity-25">جلاتو</span>
+                            <span class="badge rounded-pill bg-purple text-body bg-opacity-25">وگن</span>
+                            <span class="badge rounded-pill bg-purple text-body bg-opacity-25">-13°C</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="list-group">
+                    <a href="#" class="list-group-item nothover" aria-current="true">
+                        <span>هزینه دستور</span>
+                        <span class="ms-auto text-primary">1،500،000 ریال/کیلوگرم</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Properties offcanvas -->
+        <div
+            class="offcanvas offcanvas-bottom full-height"
+            tabindex="-1"
+            data-bs-backdrop="static"
+            id="recipeOffcanvas-option__properties"
+            aria-labelledby="recipeOffcanvas-optionLabel"
+        >
+            <div class="offcanvas-header">
+                <h6 class="offcanvas-header_text text-truncate">پیکربندی</h6>
+
+                <button data-bs-dismiss="offcanvas" aria-label="Close" class="btn rounded-pill">
+                    <span>انجام شد</span>
+                    <span class="btn__ripple"></span>
+                </button>
+            </div>
+            <div class="offcanvas-body">
+                <!-- recipe name -->
+                <div class="mb-3">
+                    <label for="recipe-name" class="form-label">نام دستور</label>
+                    <input
+                        id="recipe-name"
+                        type="text"
+                        class="form-control form-control-lg form-control-normal rounded-4"
+                        placeholder="Fior di Latte"
+                    />
+                </div>
+                <!-- recipe statue -->
+                <div class="mb-3">
+                    <label for="recipe-status" class="form-label">وضعیت</label>
+                    <select
+                        id="recipe-status"
+                        class="form-select form-select-lg form-select-normal rounded-4"
+                        aria-label="Recipe status"
+                    >
+                        <option selected>برای انتخاب کلیک کنید</option>
+                        <option value="1">آماده</option>
+                        <option value="2">پیشنویس</option>
+                        <option value="3">پیشنویس (درحال ازمایش)</option>
+                    </select>
+                </div>
+                <!-- recipe type -->
+                <div class="mb-3">
+                    <label for="recipe-type" class="form-label">نوع دستور</label>
+                    <select
+                        id="recipe-type"
+                        class="form-select form-select-lg form-select-normal rounded-4"
+                        aria-label="Recipe type"
+                    >
+                        <option selected>برای انتخاب کلیک کنید</option>
+                        <option value="1">جلاتو</option>
+                        <option value="2">سوربتو</option>
+                        <option value="3">وگن</option>
+                        <option value="4">بستنی</option>
+                        <option value="5">سافت سرو</option>
+                    </select>
+                </div>
+                <!-- serving temp -->
+                <div class="mb-3">
+                    <label for="recipe-serving-temp" class="form-label">دما سرو</label>
+                    <select
+                        id="recipe-serving-temp"
+                        class="form-select form-select-lg form-select-normal rounded-4"
+                        aria-label="Serving temperature"
+                    >
+                        <option selected>برای انتخاب کلیک کنید</option>
+                        <option value="1">-11°C</option>
+                        <option value="2">-12°C</option>
+                        <option value="3">-13°C</option>
+                    </select>
+                </div>
+                <!-- recipe desription -->
+                <div class="mb-3">
+                    <label for="recipe-description" class="form-label">توضیحات</label>
+                    <textarea
+                        class="form-control form-control-normal rounded-4"
+                        id="recipe-description"
+                        rows="4"
+                        placeholder="Lorem ipsum dolor sit amet, consectetur adipisicing elit. Praesentium deleniti, est quibusdam assumenda cumque animi iure facilis, voluptas voluptates ipsum blanditiis suscipit molestias nobis ab aliquid, sit corporis, rerum beatae."
+                    ></textarea>
+                </div>
+                <!-- save btn -->
+                <div class="d-flex align-items-center justify-content-between">
+                    <button class="btn btn-light rounded-pill ms-auto">ذخیره پیکربندی</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Duplicate offcanvas -->
+        <div
+            class="offcanvas offcanvas-bottom auto-height"
+            tabindex="-1"
+            id="recipeOffcanvas-option__duplicate"
+            aria-labelledby="recipeOffcanvas-optionLabel"
+        >
+            <div class="offcanvas-header">
+                <h6>Duplicate Recipe</h6>
+            </div>
+            <div class="offcanvas-body">
+                <!-- recipe name -->
+                <div class="mb-3">
+                    <label for="duplicate-recipe-name" class="form-label">Recipe Name</label>
+                    <input
+                        id="duplicate-recipe-name"
+                        type="text"
+                        class="form-control form-control-lg form-control-normal rounded-4"
+                        placeholder="Fior di Latte - Copy"
+                    />
+                </div>
+
+                <!-- save btn -->
+                <div class="d-flex align-items-center justify-content-between">
+                    <button
+                        class="btn btn-light rounded-pill"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#recipeOffcanvas-option"
+                        aria-controls="recipeOffcanvas-option"
+                    >
+                        cancel
+                    </button>
+                    <button class="btn btn-primary rounded-pill">Duplicate Recipe</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- save to ingrident -->
+        <div
+            class="offcanvas offcanvas-bottom auto-height"
+            tabindex="-1"
+            id="recipeOffcanvas-option__savetoingrident"
+            aria-labelledby="recipeOffcanvas-optionLabel"
+        >
+            <div class="offcanvas-header">
+                <h6>new ingrediant</h6>
+            </div>
+            <div class="offcanvas-body">
+                <span class="small">This will create a new ingrediant aggreegating details from the recipe.</span>
+                <!-- recipe name -->
+                <div class="my-3">
+                    <label for="ingredient-name" class="form-label">Ingredient Name</label>
+                    <input
+                        id="ingredient-name"
+                        type="text"
+                        class="form-control form-control-lg form-control-normal rounded-4"
+                        placeholder="Enter the name"
+                    />
+                </div>
+                <div class="mb-3">
+                    <label for="ingredient-category" class="form-label">Category</label>
+                    <select
+                        id="ingredient-category"
+                        class="form-select form-select-lg form-select-normal rounded-4"
+                        aria-label="Ingredient category"
+                    >
+                        <option selected>Open this select menu</option>
+                        <option value="1">Base</option>
+                        <option value="2">Fruit</option>
+                        <option value="3">Dairy</option>
+                        <option value="4">Sugar</option>
+                        <option value="5">Chocolate</option>
+                        <option value="6">Emulisfaire</option>
+                        <option value="7">Stablizer</option>
+                    </select>
+                </div>
+
+                <!-- save btn -->
+                <div class="d-flex align-items-center justify-content-between">
+                    <button
+                        class="btn btn-light rounded-pill"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#recipeOffcanvas-option"
+                        aria-controls="recipeOffcanvas-option"
+                    >
+                        cancel
+                    </button>
+                    <button class="btn btn-primary rounded-pill">Create</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Option Recipe offcanvas -->
+        <div
+            id="appOffcanvas-option"
+            class="offcanvas offcanvas-bottom full-height"
+            tabindex="-1"
+            data-bs-backdrop="static"
+            aria-labelledby="recipeOffcanvas-optionLabel"
+        >
+            <div class="offcanvas-header">
+                <h4 class="offcanvas-header_text text-truncate text-primary">Settings</h4>
+
+                <button data-bs-dismiss="offcanvas" aria-label="Close" class="btn btn-primary rounded-pill">
+                    Done
+                </button>
+            </div>
+            <div class="offcanvas-body">
+                <!-- mode -->
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-green">account_circle</span>
+                        <span>Mode</span>
+                        <div class="ms-auto d-flex align-items-center">
+                            <span class="me-2 fw-normal">Professional</span>
+                            <span class="material-symbols-rounded ms-auto">keyboard_arrow_right</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- AI -->
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-purple">wand_stars</span>
+                        <span>Ai</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_right</span>
+                    </a>
+                </div>
+
+                <!-- Temperatur -->
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-blue">ac_unit</span>
+                        <span>Serving Temperatur</span>
+                        <div class="ms-auto d-flex align-items-center">
+                            <span class="me-2 fw-normal">-13°C</span>
+                            <span class="material-symbols-rounded ms-auto">keyboard_arrow_right</span>
+                        </div>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-cyan">device_thermostat</span>
+                        <span>Temperatur</span>
+                        <div class="ms-auto d-flex align-items-center">
+                            <span class="me-2 fw-normal">Celsius</span>
+                            <span class="material-symbols-rounded ms-auto">keyboard_arrow_right</span>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- show hel0 button -->
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-primary">help</span>
+                        <span>Show Help Buttons</span>
+                        <div class="form-check form-switch ms-auto">
+                            <input
+                                class="form-check-input"
+                                type="checkbox"
+                                role="switch"
+                                id="settings-show-help-toggle"
+                                checked
+                            />
+                        </div>
+                    </a>
+                </div>
+
+                <!-- make gepato -->
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-gray">wand_stars</span>
+                        <span>Make Gelato</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_right</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-cyan">content_copy</span>
+                        <span>Duplicate Recipe</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_right</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon bg-gradient-navy material-symbols-rounded">favorite</span>
+                        <span>Add To Favorite</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_right</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="ms-1">Your Subscription</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="ms-1">Terms And Condition</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="ms-1">Contact us</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="ms-1">Licenses</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- # edit recipe offCanvas -->
+        <div
+            id="edit-recipe"
+            class="offcanvas offcanvas-bottom full-width full-height"
+            tabindex="-1"
+            data-bs-backdrop="static"
+            aria-labelledby="recipeOffcanvas-optionLabel"
+        >
+            <div class="offcanvas-header">
+                <h6 class="offcanvas-header_text text-truncate text-primary">Fior di Latte ( -13°c Single)</h6>
+
+                <button class="btn rounded-pill" data-bs-dismiss="offcanvas" aria-label="Close">
+                    <span>Done</span>
+                    <span class="btn__ripple"></span>
+                </button>
+            </div>
+            <div class="offcanvas-body">
+                <!-- btn edit reipe -->
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <!-- start btn -->
+                    <button class="btn btn-purple btn-shadow rounded-pill">
+                        <span class="material-symbols-rounded me-1">add</span>
+                        <span class="text-truncate text-nowrap">Add new ingrediant</span>
+                    </button>
+
+                    <!-- end btn -->
+                    <div
+                        class="btn-group btn-shadow rounded-pill"
+                        role="group"
+                        aria-label="Button group with nested dropdown"
+                    >
+                        <button type="button" class="btn btn-purple text-nowrap rounded-pill rounded-end-0">
+                            <span class="material-symbols-rounded me-2">auto_awesome</span>
+                            <span>AI Balance</span>
+                        </button>
+
+                        <!-- Ai Balance -->
+                        <div class="btn-group" role="group">
+                            <button
+                                type="button"
+                                class="btn btn-purple no-shadow rounded-pill rounded-start-0 dropdown-toggle"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >
+                                <span class="material-symbols-rounded">keyboard_arrow_down</span>
+                            </button>
+
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">shaved_ice</span>
+                                        <span>auto (fast)</span>
+                                    </a>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">shaved_ice</span>
+                                        <span>auto (slow)</span>
+                                    </a>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">shaved_ice</span>
+                                        <span>sweetening power POD 12</span>
+                                    </a>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">shaved_ice</span>
+                                        <span>sweetening power POD 13</span>
+                                    </a>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">shaved_ice</span>
+                                        <span>sweetening power POD 14</span>
+                                    </a>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">shaved_ice</span>
+                                        <span>sweetening power POD 15</span>
+                                    </a>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">shaved_ice</span>
+                                        <span>sweetening power POD 16</span>
+                                    </a>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">shaved_ice</span>
+                                        <span>sweetening power POD 17</span>
+                                    </a>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">shaved_ice</span>
+                                        <span>sweetening power POD 18</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- table ingrediant -->
+                <div class="l-table-wrapper mb-3">
+                    <div class="table-wrapper">
+                        <table class="app-table-ingredients table">
+                            <thead>
+                                <tr>
+                                    <!--arrow-->
+                                    <th class="td-arrows">
+                                        <a class="btn btn-xs btn-shadow--xs">
+                                            <span class="material-symbols-rounded">local_dining</span>
+                                        </a>
+                                        <div class="x-production-label xs-display-none">
+                                            <span class="small">Product</span>
+                                        </div>
+                                    </th>
+                                    <!--item enabled/disabled-->
+                                    <th class="td-enabled text-center">
+                                        <button class="btn btn-xs">
+                                            <span class="btn__ripple"></span>
+                                            <span class="material-symbols-rounded">hand_gesture_off</span>
+                                        </button>
+                                    </th>
+                                    <!--item name-->
+                                    <th class="td-name table-valign-middle">
+                                        <a class="btn btn-xs">
+                                            <span class="btn__ripple"></span>
+                                            <span class="material-symbols-rounded me-1">info</span>
+                                            Details
+                                        </a>
+                                    </th>
+                                    <!--item grame-->
+                                    <th class="td-grams text-center xs-display-none">
+                                        <a class="btn btn-xs">Σ 1000 g</a>
+                                    </th>
+                                    <!--item precent-->
+                                    <th class="td-precent text-center">
+                                        <div class="dropdown">
+                                            <button
+                                                class="btn btn-xs px-1 dropdown-toggle"
+                                                type="button"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false"
+                                            >
+                                                <span class="material-symbols-rounded">icecream</span>
+                                                <span class="mx-1">|</span>
+                                                <span class="material-symbols-rounded">cookie</span>
+                                                <span class="btn__ripple"></span>
+                                            </button>
+                                            <ul class="dropdown-menu js-floating-dropdown dropdown-menu-end">
+                                                <!-- <li>
+                                                <h6 class="dropdown-header">
+                                                    filter recipes
+                                                </h6>
+                                            </li> -->
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">icecream</span>
+                                                        <span>Show % relative to the recipe without variegato</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">icecream</span>
+                                                        <span>Show % relative to the entire recipe</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">icecream</span>
+                                                        <span>Show % relative to variegato only</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">icecream</span>
+                                                        <span>Show % relative to flavor ingredients</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </th>
+                                    <!--iteme pink gram-->
+                                    <th class="td-calc-for-grams text-center">
+                                        <!-- <button class="btn btn-xs btn-pink">237</button> -->
+                                        <input class="form-control form-control-xxs border border-dark" type="text" />
+                                    </th>
+                                    <!--empty-->
+                                    <th class="td-separator"></th>
+                                    <!--item conis-->
+                                    <th class="td-price text-center table-valign-middle">
+                                        <div class="dropdown">
+                                            <button
+                                                class="btn btn-xs dropdown-toggle"
+                                                type="button"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false"
+                                            >
+                                                <span class="material-symbols-rounded">money_range</span>
+                                                <span class="btn__ripple"></span>
+                                            </button>
+                                            <ul class="dropdown-menu js-floating-dropdown dropdown-menu-end">
+                                                <li>
+                                                    <h6 class="dropdown-header">Currency</h6>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">USD - US Dollar</a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">EUR - Euro</a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">IRR - Iranian Rial</a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </th>
+                                    <!--item action-->
+                                    <th class="td-action text-start table-valign-middle">
+                                        <a class="btn btn-shadow--xs btn-xs">
+                                            <span class="material-symbols-rounded">sync</span>
+                                        </a>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- normal tr -->
+                                <tr class="x-item">
+                                    <!--move item-->
+                                    <td class="td-arrows">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <div class="d-flex flex-column">
+                                                <a class="btn btn-xxs btn-shadow--xs mb-1">
+                                                    <span class="material-symbols-rounded">keyboard_arrow_up</span>
+                                                </a>
+                                                <a class="btn btn-xxs btn-shadow--xs">
+                                                    <span class="material-symbols-rounded">keyboard_arrow_down</span>
+                                                </a>
+                                            </div>
+                                            <a
+                                                class="x-production-step icon-btn small btn-shadow--xs flex-shrink-0 xs-display-none"
+                                            >
+                                                <span>steep</span>
+                                                <span class="d-block">1</span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <!--item enabled/disabled-->
+                                    <td class="td-enabled">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                class="form-check-input"
+                                                type="checkbox"
+                                                role="switch"
+                                                id="ingredient-toggle-01"
+                                                checked
+                                            />
+                                        </div>
+                                    </td>
+                                    <!--item info-->
+                                    <td class="td-name">
+                                        <!--item name-->
+                                        <div class="item-name text-truncate text-nowrap">
+                                            <a href="#">Dextrose</a>
+                                            <p class="recipe-source text-truncate">
+                                                <span>Recipe:</span>
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#example-modal">
+                                                    Fior di Latte (single)
+                                                </a>
+                                            </p>
+                                        </div>
+
+                                        <!--set gr for xss device-->
+                                        <div class="item-name-gram text-nowrap d-none xs-display-block text-ltr">
+                                            <a class="btn btn-xxs">
+                                                <span class="material-symbols-rounded">remove</span>
+                                            </a>
+                                            <a
+                                                class="btn btn-gram btn-xs btn-dark btn-shadow--xs fw-bold"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#example-modal"
+                                            >
+                                                35 g
+                                            </a>
+                                            <a class="btn btn-xxs">
+                                                <span class="material-symbols-rounded">add</span>
+                                            </a>
+                                        </div>
+                                    </td>
+
+                                    <!--item gr inputs-->
+                                    <td class="td-grams text-center text-nowrap xs-display-none">
+                                        <a class="btn btn-xxs btn-shadow--xs">
+                                            <span class="material-symbols-rounded">remove</span>
+                                        </a>
+
+                                        <a
+                                            class="btn btn-gram btn-xs btn-dark fw-bold"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#example-modal"
+                                        >
+                                            35 g
+                                        </a>
+                                        <a class="btn btn-xxs">
+                                            <span class="material-symbols-rounded">add</span>
+                                        </a>
+                                    </td>
+                                    <!--item precent-->
+                                    <td class="td-precent text-center text-ltr">
+                                        <a
+                                            href="#"
+                                            class="btn btn-xxs text-primary"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#example-modal"
+                                        >
+                                            <span class="btn__ripple"></span>
+                                            <span>1.88%</span>
+                                            <span class="material-symbols-rounded ms-1">lock</span>
+                                        </a>
+                                    </td>
+                                    <!--gr item-->
+                                    <td class="td-calc-for-grams text-center">2 g</td>
+                                    <!--empty td-->
+                                    <td class="td-separator"></td>
+                                    <!--item price-->
+                                    <td class="td-price text-center">
+                                        <a
+                                            href="#"
+                                            class="btn btn-xxs btn-shadow--xs bg-green bg-opacity-25 text-nowrap text-ltr"
+                                        >
+                                            3.500 RIAL
+                                        </a>
+                                    </td>
+                                    <!--action button-->
+                                    <td class="td-action text-center">
+                                        <div class="dropdown">
+                                            <button
+                                                class="btn btn-xxs btn-shadow--xs dropdown-toggle"
+                                                type="button"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false"
+                                            >
+                                                <span class="material-symbols-rounded">more_horiz</span>
+                                                <span class="icon-btn__ripple"></span>
+                                            </button>
+                                            <ul class="dropdown-menu js-floating-dropdown">
+                                                <li>
+                                                    <a class="dropdown-item active" href="#">
+                                                        <span class="material-symbols-rounded">icecream</span>
+                                                        <span>Is a Variegato</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_on</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item opacity-50" href="#">
+                                                        <span class="material-symbols-rounded">percent_discount</span>
+                                                        <span>% Show percentages on the labe</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_off</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item opacity-50" href="#">
+                                                        <span class="material-symbols-rounded">label</span>
+                                                        <span>Group on label</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_off</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">edit</span>
+                                                        <span>Edit</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">delete</span>
+                                                        <span>Delete</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- disabbled tr -->
+                                <tr class="x-item tr-disabled">
+                                    <!--move item-->
+                                    <td class="td-arrows">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <div class="d-flex flex-column">
+                                                <a class="btn btn-xxs btn-shadow--xs mb-1">
+                                                    <span class="material-symbols-rounded">keyboard_arrow_up</span>
+                                                </a>
+                                                <a class="btn btn-xxs btn-shadow--xs">
+                                                    <span class="material-symbols-rounded">keyboard_arrow_down</span>
+                                                </a>
+                                            </div>
+                                            <a
+                                                class="x-production-step icon-btn small btn-shadow--xs flex-shrink-0 xs-display-none"
+                                            >
+                                                <span>steep</span>
+                                                <span class="d-block">1</span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <!--item enabled/disabled-->
+                                    <td class="td-enabled">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                class="form-check-input"
+                                                type="checkbox"
+                                                role="switch"
+                                                id="ingredient-toggle-02"
+                                            />
+                                        </div>
+                                    </td>
+                                    <!--item info-->
+                                    <td class="td-name">
+                                        <!--item name-->
+                                        <div class="item-name text-truncate text-nowrap">
+                                            <a href="#">Dextrose</a>
+                                            <p class="recipe-source text-truncate">
+                                                <span>Recipe:</span>
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#example-modal">
+                                                    Fior di Latte (single)
+                                                </a>
+                                            </p>
+                                        </div>
+                                        <!--set gr for xss device-->
+                                        <div class="item-name-gram text-nowrap d-none xs-display-block text-ltr">
+                                            <a class="btn btn-xxs">
+                                                <span class="material-symbols-rounded">remove</span>
+                                            </a>
+                                            <a
+                                                class="btn btn-gram btn-xs btn-dark btn-shadow--xs fw-bold"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#example-modal"
+                                            >
+                                                35 g
+                                            </a>
+                                            <a class="btn btn-xxs">
+                                                <span class="material-symbols-rounded">add</span>
+                                            </a>
+                                        </div>
+                                    </td>
+
+                                    <!--item gr inputs-->
+                                    <td class="td-grams text-center text-nowrap xs-display-none">
+                                        <a class="btn btn-xxs btn-shadow--xs">
+                                            <span class="material-symbols-rounded">remove</span>
+                                        </a>
+
+                                        <a
+                                            class="btn btn-gram btn-xs btn-dark fw-bold"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#example-modal"
+                                        >
+                                            35 g
+                                        </a>
+                                        <a class="btn btn-xxs">
+                                            <span class="material-symbols-rounded">add</span>
+                                        </a>
+                                    </td>
+                                    <!--item precent-->
+                                    <td class="td-precent text-center text-ltr">
+                                        <a
+                                            href="#"
+                                            class="btn btn-xxs text-primary"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#example-modal"
+                                        >
+                                            <span class="btn__ripple"></span>
+                                            <span>1.88%</span>
+                                            <span class="material-symbols-rounded ms-1">lock</span>
+                                        </a>
+                                    </td>
+                                    <!--gr item-->
+                                    <td class="td-calc-for-grams text-center">2 g</td>
+                                    <!--empty td-->
+                                    <td class="td-separator"></td>
+                                    <!--item price-->
+                                    <td class="td-price text-center">
+                                        <a
+                                            href="#"
+                                            class="btn btn-xxs btn-shadow--xs bg-green bg-opacity-25 text-nowrap text-ltr"
+                                        >
+                                            3.500 RIAL
+                                        </a>
+                                    </td>
+                                    <!--action button-->
+                                    <td class="td-action text-center">
+                                        <div class="dropdown">
+                                            <button
+                                                class="btn btn-xxs btn-shadow--xs dropdown-toggle"
+                                                type="button"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false"
+                                            >
+                                                <span class="material-symbols-rounded">more_horiz</span>
+                                                <span class="icon-btn__ripple"></span>
+                                            </button>
+                                            <ul class="dropdown-menu js-floating-dropdown">
+                                                <li>
+                                                    <a class="dropdown-item active" href="#">
+                                                        <span class="material-symbols-rounded">icecream</span>
+                                                        <span>Is a Variegato</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_on</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item opacity-50" href="#">
+                                                        <span class="material-symbols-rounded">percent_discount</span>
+                                                        <span>% Show percentages on the labe</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_off</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item opacity-50" href="#">
+                                                        <span class="material-symbols-rounded">label</span>
+                                                        <span>Group on label</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_off</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">edit</span>
+                                                        <span>Edit</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">delete</span>
+                                                        <span>Delete</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- #End disabbled tr -->
+                                <!-- disabbled tr -->
+                                <tr class="x-item">
+                                    <!--move item-->
+                                    <td class="td-arrows">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <div class="d-flex flex-column">
+                                                <a class="btn btn-xxs btn-shadow--xs mb-1">
+                                                    <span class="material-symbols-rounded">keyboard_arrow_up</span>
+                                                </a>
+                                                <a class="btn btn-xxs btn-shadow--xs">
+                                                    <span class="material-symbols-rounded">keyboard_arrow_down</span>
+                                                </a>
+                                            </div>
+                                            <a
+                                                class="x-production-step icon-btn small btn-shadow--xs flex-shrink-0 xs-display-none"
+                                            >
+                                                <span>steep</span>
+                                                <span class="d-block">1</span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <!--item enabled/disabled-->
+                                    <td class="td-enabled">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                class="form-check-input"
+                                                type="checkbox"
+                                                role="switch"
+                                                id="ingredient-toggle-02"
+                                            />
+                                        </div>
+                                    </td>
+                                    <!--item info-->
+                                    <td class="td-name">
+                                        <!--item name-->
+                                        <div class="item-name text-truncate text-nowrap">
+                                            <a href="#">Inulin</a>
+                                        </div>
+                                        <!-- rage -->
+                                        <div class="wrap-range w-50">
+                                            <div class="app-range app-range-small app-range-per-water">
+                                                <div class="x-range"></div>
+                                                <div class="x-min">0.0</div>
+                                                <div class="x-max">10.0</div>
+                                                <i class="x-indicator" style="left: 50%"></i>
+                                                <i class="x-indicator-snapshot" title="NaN" style="display: none"></i>
+                                            </div>
+                                        </div>
+                                        <!--set gr for xss device-->
+                                        <div class="item-name-gram text-nowrap d-none xs-display-block text-ltr">
+                                            <a class="btn btn-xxs">
+                                                <span class="material-symbols-rounded">remove</span>
+                                            </a>
+                                            <a
+                                                class="btn btn-gram btn-xs btn-dark btn-shadow--xs fw-bold"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#example-modal"
+                                            >
+                                                35 g
+                                            </a>
+                                            <a class="btn btn-xxs">
+                                                <span class="material-symbols-rounded">add</span>
+                                            </a>
+                                        </div>
+                                    </td>
+
+                                    <!--item gr inputs-->
+                                    <td class="td-grams text-center text-nowrap xs-display-none">
+                                        <a class="btn btn-xxs btn-shadow--xs">
+                                            <span class="material-symbols-rounded">remove</span>
+                                        </a>
+
+                                        <a
+                                            class="btn btn-gram btn-xs btn-dark fw-bold"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#example-modal"
+                                        >
+                                            35 g
+                                        </a>
+                                        <a class="btn btn-xxs">
+                                            <span class="material-symbols-rounded">add</span>
+                                        </a>
+                                    </td>
+                                    <!--item precent-->
+                                    <td class="td-precent text-center text-ltr">
+                                        <a
+                                            href="#"
+                                            class="btn btn-xxs text-primary"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#example-modal"
+                                        >
+                                            <span class="btn__ripple"></span>
+                                            <span>1.88%</span>
+                                            <span class="material-symbols-rounded ms-1">lock</span>
+                                        </a>
+                                    </td>
+                                    <!--gr item-->
+                                    <td class="td-calc-for-grams text-center">2 g</td>
+                                    <!--empty td-->
+                                    <td class="td-separator"></td>
+                                    <!--item price-->
+                                    <td class="td-price text-center">
+                                        <a
+                                            href="#"
+                                            class="btn btn-xxs btn-shadow--xs bg-green bg-opacity-25 text-nowrap text-ltr"
+                                        >
+                                            3.500 RIAL
+                                        </a>
+                                    </td>
+                                    <!--action button-->
+                                    <td class="td-action text-center">
+                                        <div class="dropdown">
+                                            <button
+                                                class="btn btn-xxs btn-shadow--xs dropdown-toggle"
+                                                type="button"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false"
+                                            >
+                                                <span class="material-symbols-rounded">more_horiz</span>
+                                                <span class="icon-btn__ripple"></span>
+                                            </button>
+                                            <ul class="dropdown-menu js-floating-dropdown">
+                                                <li>
+                                                    <a class="dropdown-item active" href="#">
+                                                        <span class="material-symbols-rounded">icecream</span>
+                                                        <span>Is a Variegato</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_on</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item opacity-50" href="#">
+                                                        <span class="material-symbols-rounded">percent_discount</span>
+                                                        <span>% Show percentages on the labe</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_off</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item opacity-50" href="#">
+                                                        <span class="material-symbols-rounded">label</span>
+                                                        <span>Group on label</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_off</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">edit</span>
+                                                        <span>Edit</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">delete</span>
+                                                        <span>Delete</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- #End disabbled tr -->
+
+                                <!-- warning tr -->
+                                <tr class="x-item tr-warning">
+                                    <!--move item-->
+                                    <td class="td-arrows">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <div class="d-flex flex-column">
+                                                <a class="btn btn-xxs btn-shadow--xs mb-1">
+                                                    <span class="material-symbols-rounded">keyboard_arrow_up</span>
+                                                </a>
+                                                <a class="btn btn-xxs btn-shadow--xs">
+                                                    <span class="material-symbols-rounded">keyboard_arrow_down</span>
+                                                </a>
+                                            </div>
+                                            <a
+                                                class="x-production-step icon-btn small btn-shadow--xs flex-shrink-0 xs-display-none"
+                                            >
+                                                <span>steep</span>
+                                                <span class="d-block">1</span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <!--item enabled/disabled-->
+                                    <td class="td-enabled">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                class="form-check-input"
+                                                type="checkbox"
+                                                role="switch"
+                                                id="ingredient-toggle-03"
+                                                checked
+                                            />
+                                        </div>
+                                    </td>
+                                    <!--item info-->
+                                    <td class="td-name">
+                                        <!--item name-->
+                                        <div class="item-name text-truncate text-nowrap">
+                                            <a href="#">Dextrose</a>
+                                            <p class="recipe-source text-truncate">
+                                                <span>Recipe:</span>
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#example-modal">
+                                                    Fior di Latte (single)
+                                                </a>
+                                            </p>
+                                        </div>
+                                        <!--set gr for xss device-->
+                                        <div class="item-name-gram text-nowrap d-none xs-display-block text-ltr">
+                                            <a class="btn btn-xxs">
+                                                <span class="material-symbols-rounded">remove</span>
+                                            </a>
+                                            <a
+                                                class="btn btn-gram btn-xs btn-dark btn-shadow--xs fw-bold"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#example-modal"
+                                            >
+                                                35 g
+                                            </a>
+                                            <a class="btn btn-xxs">
+                                                <span class="material-symbols-rounded">add</span>
+                                            </a>
+                                        </div>
+                                    </td>
+
+                                    <!--item gr inputs-->
+                                    <td class="td-grams text-center text-nowrap xs-display-none">
+                                        <a class="btn btn-xxs btn-shadow--xs">
+                                            <span class="material-symbols-rounded">remove</span>
+                                        </a>
+
+                                        <a
+                                            class="btn btn-gram btn-xs btn-dark fw-bold"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#example-modal"
+                                        >
+                                            35 g
+                                        </a>
+                                        <a class="btn btn-xxs">
+                                            <span class="material-symbols-rounded">add</span>
+                                        </a>
+                                    </td>
+                                    <!--item precent-->
+                                    <td class="td-precent text-center text-ltr">
+                                        <a
+                                            href="#"
+                                            class="btn btn-xxs text-primary"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#example-modal"
+                                        >
+                                            <span class="btn__ripple"></span>
+                                            <span>1.88%</span>
+                                            <span class="material-symbols-rounded ms-1">lock</span>
+                                        </a>
+                                    </td>
+                                    <!--gr item-->
+                                    <td class="td-calc-for-grams text-center">2 g</td>
+                                    <!--empty td-->
+                                    <td class="td-separator"></td>
+                                    <!--item price-->
+                                    <td class="td-price text-center">
+                                        <a
+                                            href="#"
+                                            class="btn btn-xxs btn-shadow--xs bg-green bg-opacity-25 text-nowrap text-ltr"
+                                        >
+                                            3.500 RIAL
+                                        </a>
+                                    </td>
+                                    <!--action button-->
+                                    <td class="td-action text-center">
+                                        <div class="dropdown">
+                                            <button
+                                                class="btn btn-xxs btn-shadow--xs dropdown-toggle"
+                                                type="button"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false"
+                                            >
+                                                <span class="material-symbols-rounded">more_horiz</span>
+                                                <span class="icon-btn__ripple"></span>
+                                            </button>
+                                            <ul class="dropdown-menu js-floating-dropdown">
+                                                <li>
+                                                    <a class="dropdown-item active" href="#">
+                                                        <span class="material-symbols-rounded">icecream</span>
+                                                        <span>Is a Variegato</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_on</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item opacity-50" href="#">
+                                                        <span class="material-symbols-rounded">percent_discount</span>
+                                                        <span>% Show percentages on the labe</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_off</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item opacity-50" href="#">
+                                                        <span class="material-symbols-rounded">label</span>
+                                                        <span>Group on label</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_off</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">edit</span>
+                                                        <span>Edit</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">delete</span>
+                                                        <span>Delete</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- #End warning tr -->
+                                <!-- tr-locked-percent tr -->
+                                <tr class="x-item tr-locked-percent">
+                                    <!--move item-->
+                                    <td class="td-arrows">
+                                        <div class="d-flex align-items-center justify-content-center">
+                                            <div class="d-flex flex-column">
+                                                <a class="btn btn-xxs btn-shadow--xs mb-1">
+                                                    <span class="material-symbols-rounded">keyboard_arrow_up</span>
+                                                </a>
+                                                <a class="btn btn-xxs btn-shadow--xs">
+                                                    <span class="material-symbols-rounded">keyboard_arrow_down</span>
+                                                </a>
+                                            </div>
+                                            <a
+                                                class="x-production-step icon-btn small btn-shadow--xs flex-shrink-0 xs-display-none"
+                                            >
+                                                <span>steep</span>
+                                                <span class="d-block">1</span>
+                                            </a>
+                                        </div>
+                                    </td>
+                                    <!--item enabled/disabled-->
+                                    <td class="td-enabled">
+                                        <div class="form-check form-switch">
+                                            <input
+                                                class="form-check-input"
+                                                type="checkbox"
+                                                role="switch"
+                                                id="ingredient-toggle-04"
+                                                checked
+                                            />
+                                        </div>
+                                    </td>
+                                    <!--item info-->
+                                    <td class="td-name">
+                                        <!--item name-->
+                                        <div class="item-name text-truncate text-nowrap">
+                                            <a href="#">Dextrose</a>
+                                            <p class="recipe-source text-truncate">
+                                                <span>Recipe:</span>
+                                                <a href="#" data-bs-toggle="modal" data-bs-target="#example-modal">
+                                                    Fior di Latte (single)
+                                                </a>
+                                            </p>
+                                        </div>
+                                        <!--set gr for xss device-->
+                                        <div class="item-name-gram text-nowrap d-none xs-display-block text-ltr">
+                                            <a class="btn btn-xxs">
+                                                <span class="material-symbols-rounded">remove</span>
+                                            </a>
+                                            <a
+                                                class="btn btn-gram btn-xs btn-dark btn-shadow--xs fw-bold"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#example-modal"
+                                            >
+                                                35 g
+                                            </a>
+                                            <a class="btn btn-xxs">
+                                                <span class="material-symbols-rounded">add</span>
+                                            </a>
+                                        </div>
+                                    </td>
+
+                                    <!--item gr inputs-->
+                                    <td class="td-grams text-center text-nowrap xs-display-none">
+                                        <a class="btn btn-xxs btn-shadow--xs">
+                                            <span class="material-symbols-rounded">remove</span>
+                                        </a>
+
+                                        <a
+                                            class="btn btn-gram btn-xs btn-dark fw-bold"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#example-modal"
+                                        >
+                                            35 g
+                                        </a>
+                                        <a class="btn btn-xxs">
+                                            <span class="material-symbols-rounded">add</span>
+                                        </a>
+                                    </td>
+                                    <!--item precent-->
+                                    <td class="td-precent text-center text-ltr">
+                                        <a
+                                            href="#"
+                                            class="btn btn-xxs text-primary"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#example-modal"
+                                        >
+                                            <span class="btn__ripple"></span>
+                                            <span>1.88%</span>
+                                            <span class="material-symbols-rounded ms-1">lock</span>
+                                        </a>
+                                    </td>
+                                    <!--gr item-->
+                                    <td class="td-calc-for-grams text-center">2 g</td>
+                                    <!--empty td-->
+                                    <td class="td-separator"></td>
+                                    <!--item price-->
+                                    <td class="td-price text-center">
+                                        <a
+                                            href="#"
+                                            class="btn btn-xxs btn-shadow--xs bg-green bg-opacity-25 text-nowrap text-ltr"
+                                        >
+                                            3.500 RIAL
+                                        </a>
+                                    </td>
+                                    <!--action button-->
+                                    <td class="td-action text-center">
+                                        <div class="dropdown">
+                                            <button
+                                                class="btn btn-xxs btn-shadow--xs dropdown-toggle"
+                                                type="button"
+                                                data-bs-toggle="dropdown"
+                                                aria-expanded="false"
+                                            >
+                                                <span class="material-symbols-rounded">more_horiz</span>
+                                                <span class="icon-btn__ripple"></span>
+                                            </button>
+                                            <ul class="dropdown-menu js-floating-dropdown">
+                                                <li>
+                                                    <a class="dropdown-item active" href="#">
+                                                        <span class="material-symbols-rounded">icecream</span>
+                                                        <span>Is a Variegato</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_on</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item opacity-50" href="#">
+                                                        <span class="material-symbols-rounded">percent_discount</span>
+                                                        <span>% Show percentages on the labe</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_off</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item opacity-50" href="#">
+                                                        <span class="material-symbols-rounded">label</span>
+                                                        <span>Group on label</span>
+                                                        <span class="material-symbols-rounded ms-auto">toggle_off</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">edit</span>
+                                                        <span>Edit</span>
+                                                    </a>
+                                                </li>
+                                                <li>
+                                                    <a class="dropdown-item" href="#">
+                                                        <span class="material-symbols-rounded">delete</span>
+                                                        <span>Delete</span>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <!-- #End tr-locked-percent tr -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- range table -->
+                <div class="range-table table-shadow position-relative overflow-hidden bg-dark rounded-4 p-3">
+                    <div class="table-wrapper">
+                        <table class="table table-dark">
+                            <thead>
+                                <tr>
+                                    <th scope="col">#</th>
+                                    <th scope="col">First</th>
+                                    <th scope="col">Last</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <th scope="row">Protoiens</th>
+                                    <td>50</td>
+                                    <td>
+                                        <div class="wrap-range">
+                                            <div class="app-range app-range-2">
+                                                <div class="x-range"></div>
+                                                <div class="x-min">12.0</div>
+                                                <div class="x-max">17.0</div>
+                                                <i class="x-indicator" style="left: 50%"></i>
+                                                <i class="x-indicator-snapshot" title="NaN" style="display: none"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Protoiens</th>
+                                    <td>50</td>
+                                    <td>
+                                        <div class="wrap-range">
+                                            <div class="app-range app-range-2">
+                                                <div class="x-range"></div>
+                                                <div class="x-min">12.0</div>
+                                                <div class="x-max">17.0</div>
+                                                <i class="x-indicator" style="left: 50%"></i>
+                                                <i class="x-indicator-snapshot" title="NaN" style="display: none"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Protoiens</th>
+                                    <td>50</td>
+                                    <td>
+                                        <div class="wrap-range">
+                                            <div class="app-range app-range-2">
+                                                <div class="x-range"></div>
+                                                <div class="x-min">12.0</div>
+                                                <div class="x-max">17.0</div>
+                                                <i class="x-indicator" style="left: 50%"></i>
+                                                <i class="x-indicator-snapshot" title="NaN" style="display: none"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Protoiens</th>
+                                    <td>50</td>
+                                    <td>
+                                        <div class="wrap-range">
+                                            <div class="app-range app-range-2">
+                                                <div class="x-range"></div>
+                                                <div class="x-min">12.0</div>
+                                                <div class="x-max">17.0</div>
+                                                <i class="x-indicator" style="left: 50%"></i>
+                                                <i class="x-indicator-snapshot" title="NaN" style="display: none"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Protoiens</th>
+                                    <td>50</td>
+                                    <td>
+                                        <div class="wrap-range">
+                                            <div class="app-range app-range-2">
+                                                <div class="x-range"></div>
+                                                <div class="x-min">12.0</div>
+                                                <div class="x-max">17.0</div>
+                                                <i class="x-indicator" style="left: 50%"></i>
+                                                <i class="x-indicator-snapshot" title="NaN" style="display: none"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Protoiens</th>
+                                    <td>50</td>
+                                    <td>
+                                        <div class="wrap-range">
+                                            <div class="app-range app-range-2">
+                                                <div class="x-range"></div>
+                                                <div class="x-min">12.0</div>
+                                                <div class="x-max">17.0</div>
+                                                <i class="x-indicator" style="left: 50%"></i>
+                                                <i class="x-indicator-snapshot" title="NaN" style="display: none"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Protoiens</th>
+                                    <td>50</td>
+                                    <td>
+                                        <div class="wrap-range">
+                                            <div class="app-range app-range-2">
+                                                <div class="x-range"></div>
+                                                <div class="x-min">12.0</div>
+                                                <div class="x-max">17.0</div>
+                                                <i class="x-indicator" style="left: 50%"></i>
+                                                <i class="x-indicator-snapshot" title="NaN" style="display: none"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Protoiens</th>
+                                    <td>50</td>
+                                    <td>
+                                        <div class="wrap-range">
+                                            <div class="app-range app-range-2">
+                                                <div class="x-range"></div>
+                                                <div class="x-min">12.0</div>
+                                                <div class="x-max">17.0</div>
+                                                <i class="x-indicator" style="left: 50%"></i>
+                                                <i class="x-indicator-snapshot" title="NaN" style="display: none"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Protoiens</th>
+                                    <td>50</td>
+                                    <td>
+                                        <div class="wrap-range">
+                                            <div class="app-range app-range-2">
+                                                <div class="x-range"></div>
+                                                <div class="x-min">12.0</div>
+                                                <div class="x-max">17.0</div>
+                                                <i class="x-indicator" style="left: 50%"></i>
+                                                <i class="x-indicator-snapshot" title="NaN" style="display: none"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th scope="row">Protoiens</th>
+                                    <td>50</td>
+                                    <td>
+                                        <div class="wrap-range">
+                                            <div class="app-range app-range-2">
+                                                <div class="x-range"></div>
+                                                <div class="x-min">12.0</div>
+                                                <div class="x-max">17.0</div>
+                                                <i class="x-indicator" style="left: 50%"></i>
+                                                <i class="x-indicator-snapshot" title="NaN" style="display: none"></i>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <!-- range table -->
+            </div>
+        </div>
+
+        <!-- start weight gr modal -->
+        <div
+            class="modal material"
+            id="example-modal"
+            data-bs-backdrop="static"
+            data-bs-keyboard="false"
+            tabindex="-1"
+            aria-labelledby="staticBackdropLabel"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5" id="example-modalLabel">Bace Bianca</h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+
+                    <div class="modal-body">...</div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Save changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- # load bootstrap js -->
+        <script src="./assets/js/bootstrap.bundle.min.js"></script>
+        <script src="./assets/js/app.js"></script>
+    </body>
+</html>

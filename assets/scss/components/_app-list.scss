@@ -2,13 +2,13 @@
     display: flex;
     align-items: center;
     justify-content: start;
+    padding-top: 8px;
+    padding-bottom: 8px;
 }
 
 // two line
 .Two_Before_Avatar_After_icon {
-    min-height: 72px;
-    padding-top: 8px;
-    padding-bottom: 8px;
+    height: 72px;
 
     .Avatar {
         display: flex;
@@ -21,8 +21,8 @@
         border-radius: 50%;
         margin-left: 1rem;
         &.lg {
-            width: 88px;
-            height: 88px;
+            width: 80px;
+            height: 80px;
         }
     }
     .Action {

@@ -1,0 +1,65 @@
+.home-action {
+    min-height: 136px;
+}
+//
+
+.home-learning__columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.4rem;
+}
+.home-learning__columns > section {
+    min-width: 0;
+}
+
+.home-learning__lessons {
+    border-inline-start: 1px solid #e6ebf2;
+    padding-inline-start: 2.4rem;
+}
+.home-learning__cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+.home-learning__cards {
+    grid-template-columns: minmax(0, 1fr);
+}
+.home-learning__cards > a {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid #e6ebf2;
+    border-radius: 1.2rem;
+    color: #152743;
+    text-decoration: none;
+}
+.home-learning__file {
+    display: grid;
+    place-items: center;
+    flex: 0 0 48px;
+    height: 56px;
+    border-radius: 0.8rem;
+    color: #ec0787;
+    background: #fce8f3;
+    font-size: 2.4rem;
+}
+.home-learning__card-title {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+    line-height: 1.4;
+    font-weight: 600;
+}
+.home-learning__card-title small {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--home-muted);
+    font-size: 0.8rem;
+    font-weight: 400;
+}
+.home-learning__download {
+    color: #ec0787;
+    flex-shrink: 0;
+}

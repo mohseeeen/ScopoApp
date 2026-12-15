@@ -1,0 +1,35 @@
+@import "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded";
+@import "https://fonts.googleapis.com/icon?family=Material+Icons+Two+Tone";
+@import "https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&family=Vazirmatn:wght@100..900&display=swap";
+/* Rules for sizing the icon. */
+.material-symbols-rounded.md-18 {
+    font-size: 18px;
+}
+.material-symbols-rounded.md-20 {
+    font-size: 20px;
+}
+.material-symbols-rounded.md-24 {
+    font-size: 24px;
+}
+.material-symbols-rounded.md-36 {
+    font-size: 36px;
+}
+.material-symbols-rounded.md-48 {
+    font-size: 48px;
+}
+
+/* Rules for using icons as black on a light background. */
+.material-symbols-rounded.md-dark {
+    color: rgba(0, 0, 0, 0.54);
+}
+.material-symbols-rounded.md-dark.md-inactive {
+    color: rgba(0, 0, 0, 0.26);
+}
+
+/* Rules for using icons as white on a dark background. */
+.material-symbols-rounded.md-light {
+    color: rgba(255, 255, 255, 1);
+}
+.material-symbols-rounded.md-inactive {
+    color: rgba(255, 255, 255, 0.3);
+}

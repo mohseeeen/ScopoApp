@@ -33,6 +33,10 @@
     font-weight: normal;
     height: 28px;
 }
+.btn.btn-md {
+    font-weight: 500;
+    height: 42px;
+}
 .btn.btn-xs .material-symbols-rounded {
     font-size: 20px;
 }
@@ -84,6 +88,24 @@
     --bs-btn-active-bg: var(--bs-on-bg-10);
     --bs-btn-disabled-bg: #f8f9fa;
     border: 0;
+}
+.btn-default {
+    --bs-btn-color: #34465b;
+    --bs-btn-hover-color: #34465b;
+    --bs-btn-active-color: #34465b;
+    --bs-btn-bg: transparent;
+    --bs-btn-hover-bg: transparent;
+    --bs-btn-active-bg: transparent;
+    --bs-btn-disabled-bg: #f8f9fa;
+    --bs-btn-border-color: #e1e8f2;
+    --bs-btn-hover-border-color: #e1e8f2;
+    // border: 1px solid #e1e8f2 !important;
+    border: 1px solid var(--bs-btn-border-color);
+}
+.btn-default:hover {
+    color: #34465b;
+    background-color: transparent;
+    border-color: #e1e8f2 !important;
 }
 .btn-luxury::before {
     content: "";

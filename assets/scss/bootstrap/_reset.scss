@@ -25,10 +25,7 @@ img {
     align-items: center;
     justify-content: center;
 }
-// list group
-.list-group-rounded .list-group-item {
-    border-radius: 1rem !important;
-}
+
 // offcanvas
 .offcanvas-backdrop {
     background-color: rgba(0, 0, 0, 0.5);
@@ -94,6 +91,10 @@ img {
 }
 
 //  list-group
+// list group
+.list-group-rounded .list-group-item {
+    border-radius: 1rem !important;
+}
 .list-group {
     overflow: hidden;
     box-shadow: none;
@@ -112,9 +113,9 @@ img {
     opacity: 0.5;
 }
 .list-group .list-group-item:not(.nothover):hover {
-    // background: #fff;
-    // border: 0;
-
+    background-color: rgba(var(--bs-blue-rgb), 0.1);
+}
+.list-group.app-list-group .list-group-item:not(.nothover):hover {
     box-shadow:
         0 1px 2px rgba(0, 0, 0, 0.08),
         0 2px 6px rgba(0, 0, 0, 0.08) !important;
@@ -378,7 +379,31 @@ textarea.form-control {
     width: 42px;
     height: 42px;
 }
-
-.list-group {
-    overflow: visible !important;
+// modal
+.modal-fs {
+    --bs-modal-width: calc(100% - 40px);
+}
+.modal-content {
+    border-radius: 1.1rem;
+    background-color: #fdfdfd;
+}
+.modal-header {
+    padding: 1.8rem 1.8rem 1.6rem;
+    border: 0;
+    color: #0e2b5b;
+}
+.modal-header .btn-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    // margin: 0 0 1rem 1.6rem;
+    padding: 0;
+    border: 1px solid #e1e8f2;
+    border-radius: 8px;
+    background: #fdfdfd;
+    color: #657497;
+    opacity: 1;
+    text-shadow: none;
 }

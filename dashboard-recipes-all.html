@@ -1,0 +1,736 @@
+<!doctype html>
+<html dir="rtl" data-bs-theme="light">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Scopo | Recipe Dashboard</title>
+        <link rel="stylesheet" href="./assets/css/app.min.css" />
+    </head>
+
+    <body>
+        <!-- app-header -->
+        <div class="app-header sticky-top">
+            <div class="container-fluid">
+                <div class="app-header-row">
+                    <div class="app-header__column">
+                        <div class="app-header__brand d-lg-block">
+                            <img width="58px" src="./assets/img/logo.svg" alt />
+                        </div>
+
+                        <button
+                            class="btn menu d-lg-none"
+                            data-bs-toggle="offcanvas"
+                            data-bs-target="#app-drawer"
+                            aria-controls="staticBackdrop"
+                        >
+                            <img class="rounded-pill me-2" width="24px" src="./logo.svg" alt />
+                            <span class="material-symbols-rounded">menu</span>
+                        </button>
+                    </div>
+                    <div class="app-header__column">
+                        <button class="btn menu">
+                            <svg width="20px" height="20px" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+                                <title>70 Basic icons by Xicons.co</title>
+                                <path d="M1,18.42L22.46,44.16a2,2,0,0,0,3.07,0L47,18.42H1Z" fill="#299acc" />
+                                <path
+                                    d="M36.6,3.42H11.4A4,4,0,0,0,7.87,5.53L1,18.42H47L40.13,5.53A4,4,0,0,0,36.6,3.42Z"
+                                    fill="#38b1e7"
+                                />
+                                <path d="M22.08,43.38L15,18.42H33l-7.08,25A2,2,0,0,1,22.08,43.38Z" fill="#61c0ea" />
+                                <polygon points="33 18.42 15 18.42 14 3.42 34 3.42 33 18.42" fill="#89d0ef" />
+                            </svg>
+                            <span class="ms-1">ارتقا به نسخه طلایی</span>
+                        </button>
+
+                        <div class="dropdown ms-3">
+                            <button
+                                class="icon-btn dropdown-toggle"
+                                type="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >
+                                <span class="material-symbols-rounded">more_vert</span>
+                                <span class="icon-btn__ripple"></span>
+                            </button>
+                            <ul class="dropdown-menu">
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">cloud_download</span>
+                                        <span>پشتیبانی</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" href="#">
+                                        <span class="material-symbols-rounded">backup</span>
+                                        <span>بازگردانی</span>
+                                    </a>
+                                </li>
+                                <li class="dropdown-divider"></li>
+                                <li>
+                                    <a
+                                        class="dropdown-item"
+                                        data-bs-toggle="offcanvas"
+                                        data-bs-target="#appOffcanvas-option"
+                                        aria-controls="appOffcanvas-option"
+                                        href="#"
+                                    >
+                                        <span class="material-symbols-rounded">settings</span>
+                                        <span>تنظیمات</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- container-fluid -->
+        <div class="container-fluid">
+            <div class="row">
+                <!-- ================= app sidebar ================= -->
+                <div id="app-drawer_box" class="col-auto p-0">
+                    <!-- app-drawer -->
+                    <div
+                        id="app-drawer"
+                        class="offcanvas offcanvas-start ms-2"
+                        tabindex="-1"
+                        aria-labelledby="staticBackdropLabel"
+                    >
+                        <div class="offcanvas-header">
+                            <img class="rounded-pill mx-auto d-lg-none" width="90px" src="./logo.svg" alt />
+                        </div>
+                        <div class="offcanvas-body">
+                            <div class="list-group">
+                                <!-- ُStart -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded rounded-2">
+                                        jamboard_kiosk
+                                    </span>
+                                    <span class="app-drawer_text ms-2">میز کار</span>
+                                </a>
+
+                                <!-- Explore -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">explore</span>
+                                    <span class="app-drawer_text ms-2">کاوش</span>
+                                </a>
+
+                                <!-- REcipes -->
+                                <a
+                                    class="list-group-item has-sub"
+                                    data-bs-toggle="collapse"
+                                    href="#collapseRecipes"
+                                    role="button"
+                                    aria-expanded="false"
+                                    aria-controls="collapseRecipes"
+                                >
+                                    <span class="app-drawer_icon material-symbols-rounded">icecream</span>
+                                    <span class="app-drawer_text ms-2">دستورات</span>
+                                    <span class="expand_more material-symbols-rounded md-18 ms-lg-auto">
+                                        expand_more
+                                    </span>
+                                </a>
+                                <div class="collapse show list-group-subitem" id="collapseRecipes">
+                                    <a href="#" class="list-group-item active">
+                                        <span class="app-drawer_icon material-symbols-rounded md-18">icecream</span>
+                                        <span class="app-drawer_text ms-2">همه</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-18">thumb_up</span>
+                                        <span class="app-drawer_text ms-2">اماده</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-18">balance</span>
+                                        <span class="app-drawer_text ms-2">پیشنویس</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-18">glass_cup</span>
+                                        <span class="app-drawer_text ms-2">بیس ها</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-18">apps_plus</span>
+                                        <span class="app-drawer_text ms-2">قالب ها</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-18">delete</span>
+                                        <span class="app-drawer_text ms-2">سطل زباله</span>
+                                    </a>
+                                </div>
+
+                                <!-- ingredients -->
+                                <a
+                                    class="list-group-item has-sub collapsed"
+                                    data-bs-toggle="collapse"
+                                    href="#collapseProduct"
+                                    role="button"
+                                    aria-expanded="false"
+                                    aria-controls="collapseProduct"
+                                >
+                                    <span class="app-drawer_icon material-symbols-rounded">grocery</span>
+                                    <span class="app-drawer_text ms-2">افزودنی ها</span>
+                                    <span class="expand_more material-symbols-rounded md-18 ms-lg-auto">
+                                        expand_more
+                                    </span>
+                                </a>
+                                <div class="collapse list-group-subitem" id="collapseProduct">
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">nutrition</span>
+                                        <span class="app-drawer_text ms-2">همه</span>
+                                    </a>
+                                    <a href="#" class="list-group-item active">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">
+                                            cloud_download
+                                        </span>
+                                        <span class="app-drawer_text ms-2">وارد شده</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">nutrition</span>
+                                        <span class="app-drawer_text ms-2">افزودنی های من</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">box_add</span>
+                                        <span class="app-drawer_text ms-2">پکیج افزودنی</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">price_change</span>
+                                        <span class="app-drawer_text ms-2">بروزرسانی قیمت</span>
+                                    </a>
+                                </div>
+
+                                <!-- Allergens -->
+                                <a
+                                    class="list-group-item has-sub collapsed"
+                                    data-bs-toggle="collapse"
+                                    href="#collapseAllergens"
+                                    role="button"
+                                    aria-expanded="false"
+                                    aria-controls="collapseAllergens"
+                                >
+                                    <span class="app-drawer_icon material-symbols-rounded">grocery</span>
+                                    <span class="app-drawer_text ms-2">مواد و آلرژن‌ها</span>
+                                    <span class="expand_more material-symbols-rounded md-18 ms-md-auto">
+                                        expand_more
+                                    </span>
+                                </a>
+                                <div class="collapse list-group-subitem" id="collapseAllergens">
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">book</span>
+                                        <span class="app-drawer_text ms-2">فایل PDF ثبت برچسب‌ها</span>
+                                    </a>
+                                    <a href="#" class="list-group-item">
+                                        <span class="app-drawer_icon material-symbols-rounded md-20">book</span>
+                                        <span class="app-drawer_text ms-2">ثبت دیجیتال برچسب‌ها</span>
+                                    </a>
+                                </div>
+
+                                <!-- account -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">account_circle</span>
+                                    <!-- <span class="app-drawer_icon material-icons-two-tone">account_circle</span> -->
+                                    <span class="app-drawer_text ms-2">حساب من</span>
+                                </a>
+
+                                <!-- category -->
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">folder_open</span>
+                                    <span class="app-drawer_text ms-2">دسته بندی</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">group_search</span>
+                                    <span class="app-drawer_text ms-2">کاربران</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">calculate</span>
+                                    <span class="app-drawer_text ms-2">ماشین حساب ها</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">medical_services</span>
+                                    <span class="app-drawer_text ms-2">مشاور</span>
+                                </a>
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">account_balance_wallet</span>
+                                    <span class="app-drawer_text ms-2">پرداخت</span>
+                                </a>
+                                <a href="#" class="list-group-item mb-0">
+                                    <span class="app-drawer_icon material-symbols-rounded">school</span>
+                                    <span class="app-drawer_text ms-2">آموزش</span>
+                                </a>
+                                <hr />
+
+                                <a href="#" class="list-group-item">
+                                    <span class="app-drawer_icon material-symbols-rounded">door_open</span>
+                                    <span class="app-drawer_text ms-2">خروج</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ================= END app sidebar ================= -->
+
+                <div class="col">
+                    <div class="MainContent">
+                        <!-- title -->
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="d-flex align-items-center mb-3">
+                                    <div
+                                        class="wh64 flex-shrink-0 d-flex align-items-center justify-content-center rounded-4 bg-gradient-pink bg-opacity-25 text-dark border border-pink"
+                                    >
+                                        <span class="material-symbols-rounded md-48">icecream</span>
+                                    </div>
+                                    <div class="ms-3">
+                                        <h6 class="mb-1">همه دستورات</h6>
+                                        <p class="text-muted">مرور و سازمان‌دهی فرمول‌ها و ایجاد ترکیب‌های جدید.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="d-grid d-md-block text-end">
+                                    <button class="btn btn-lg btn-pink btn-luxury btn-shadow rounded-pill">
+                                        <!-- <span class="material-symbols-rounded">add</span> -->
+                                        <span class="material-symbols-rounded">skillet</span>
+                                        <span class="ms-2">دستور جدید</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- search box -->
+                        <div class="searchBox">
+                            <input class="form-control form-control-lg" type="search" placeholder="جستجو ..." />
+                            <span
+                                class="icon material-symbols-rounded position-absolute start-0 top-50 translate-middle ms-4"
+                            >
+                                search
+                            </span>
+
+                            <div class="dropdown ms-3">
+                                <button
+                                    class="icon-btn dropdown-toggle"
+                                    type="button"
+                                    data-bs-toggle="dropdown"
+                                    aria-expanded="false"
+                                >
+                                    <span class="material-symbols-rounded">instant_mix</span>
+                                    <span class="icon-btn__ripple"></span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <h6 class="dropdown-header">فیلتر دستورات</h6>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item active" href="#">
+                                            <span class="material-symbols-rounded">icecream</span>
+                                            <span>همه دستورات</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <span class="material-symbols-rounded">icecream</span>
+                                            <span>بستنی</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <span class="material-symbols-rounded">icecream</span>
+                                            <span>جلاتو</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <span class="material-symbols-rounded">icecream</span>
+                                            <span>سوربتو</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <span class="material-symbols-rounded">icecream</span>
+                                            <span>وگن</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <span class="material-symbols-rounded">icecream</span>
+                                            <span>سافت سرو</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <span class="material-symbols-rounded">icecream</span>
+                                            <span>دیگر</span>
+                                        </a>
+                                    </li>
+
+                                    <li class="dropdown-divider"></li>
+                                    <li>
+                                        <a class="dropdown-item" href="#">
+                                            <span class="material-symbols-rounded">favorite</span>
+                                            <span>علاقه مندی ها</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- recipes items -->
+                        <div class="row">
+                            <div
+                                class="col-lg-6 mb-3"
+                                data-bs-toggle="offcanvas"
+                                data-bs-target="#recipeOffcanvas-option"
+                                aria-controls="recipeOffcanvas-option"
+                            >
+                                <div class="list-group">
+                                    <a href="#" class="list-group-item shadow-sm align-items-start">
+                                        <span
+                                            class="d-flex align-items-center justify-content-center wh64 bg-light bg-opacity-50 flex-shrink-0 rounded-pill me-3"
+                                        >
+                                            <img src="./assets/img/sorbet.webp" alt="" />
+                                        </span>
+                                        <div>
+                                            <h6 class="text-primary">فیور دی لاته</h6>
+                                            <p class="small text-muted line-clamp-2 mt-1">
+                                                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده
+                                                از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و
+                                                سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای
+                                                متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه
+                                                درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با
+                                                نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان
+                                                خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید
+                                                داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان
+                                                رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات
+                                                پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.
+                                            </p>
+                                            <div class="d-flex align-items-center text-end mt-2 text-ltr">
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25">
+                                                    <span class="material-symbols-rounded md-13">
+                                                        device_thermostat
+                                                    </span>
+                                                    -13C
+                                                </span>
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25 mx-1">
+                                                    پیشنویس(موفق)
+                                                </span>
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25">
+                                                    جلاتو
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div
+                                class="col-lg-6 mb-3"
+                                data-bs-toggle="offcanvas"
+                                data-bs-target="#recipeOffcanvas-option"
+                                aria-controls="recipeOffcanvas-option"
+                            >
+                                <div class="list-group">
+                                    <a href="#" class="list-group-item shadow-sm align-items-start">
+                                        <span
+                                            class="d-flex align-items-center justify-content-center wh64 bg-light bg-opacity-50 flex-shrink-0 rounded-pill me-3"
+                                        >
+                                            <img src="./assets/img/icecream.webp" alt="" />
+                                        </span>
+                                        <div>
+                                            <h6 class="text-primary">فیور دی لاته</h6>
+                                            <p class="small text-muted line-clamp-2 mt-1">
+                                                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده
+                                                از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و
+                                                سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای
+                                                متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه
+                                                درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با
+                                                نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان
+                                                خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید
+                                                داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان
+                                                رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات
+                                                پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.
+                                            </p>
+                                            <div class="d-flex align-items-center text-end mt-2 text-ltr">
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25">
+                                                    <span class="material-symbols-rounded md-13">
+                                                        device_thermostat
+                                                    </span>
+                                                    -13C
+                                                </span>
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25 mx-1">
+                                                    پیشنویس(موفق)
+                                                </span>
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25">
+                                                    جلاتو
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div
+                                class="col-lg-6 mb-3"
+                                data-bs-toggle="offcanvas"
+                                data-bs-target="#recipeOffcanvas-option"
+                                aria-controls="recipeOffcanvas-option"
+                            >
+                                <div class="list-group">
+                                    <a href="#" class="list-group-item shadow-sm align-items-start">
+                                        <span
+                                            class="d-flex align-items-center justify-content-center wh64 bg-light bg-opacity-50 flex-shrink-0 rounded-pill me-3"
+                                        >
+                                            <img src="./assets/img/sorbet.webp" alt="" />
+                                        </span>
+                                        <div>
+                                            <h6 class="text-primary">فیور دی لاته</h6>
+                                            <p class="small text-muted line-clamp-2 mt-1">
+                                                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده
+                                                از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و
+                                                سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای
+                                                متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه
+                                                درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با
+                                                نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان
+                                                خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید
+                                                داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان
+                                                رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات
+                                                پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.
+                                            </p>
+                                            <div class="d-flex align-items-center text-end mt-2 text-ltr">
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25">
+                                                    <span class="material-symbols-rounded md-13">
+                                                        device_thermostat
+                                                    </span>
+                                                    -13C
+                                                </span>
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25 mx-1">
+                                                    پیشنویس(موفق)
+                                                </span>
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25">
+                                                    جلاتو
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                            <div
+                                class="col-lg-6 mb-3"
+                                data-bs-toggle="offcanvas"
+                                data-bs-target="#recipeOffcanvas-option"
+                                aria-controls="recipeOffcanvas-option"
+                            >
+                                <div class="list-group">
+                                    <a href="#" class="list-group-item shadow-sm align-items-start">
+                                        <span
+                                            class="d-flex align-items-center justify-content-center wh64 bg-light bg-opacity-50 flex-shrink-0 rounded-pill me-3"
+                                        >
+                                            <img src="./assets/img/icecream.webp" alt="" />
+                                        </span>
+                                        <div>
+                                            <h6 class="text-primary">فیور دی لاته</h6>
+                                            <p class="small text-muted line-clamp-2 mt-1">
+                                                لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ، و با استفاده
+                                                از طراحان گرافیک است، چاپگرها و متون بلکه روزنامه و مجله در ستون و
+                                                سطرآنچنان که لازم است، و برای شرایط فعلی تکنولوژی مورد نیاز، و کاربردهای
+                                                متنوع با هدف بهبود ابزارهای کاربردی می باشد، کتابهای زیادی در شصت و سه
+                                                درصد گذشته حال و آینده، شناخت فراوان جامعه و متخصصان را می طلبد، تا با
+                                                نرم افزارها شناخت بیشتری را برای طراحان رایانه ای علی الخصوص طراحان
+                                                خلاقی، و فرهنگ پیشرو در زبان فارسی ایجاد کرد، در این صورت می توان امید
+                                                داشت که تمام و دشواری موجود در ارائه راهکارها، و شرایط سخت تایپ به پایان
+                                                رسد و زمان مورد نیاز شامل حروفچینی دستاوردهای اصلی، و جوابگوی سوالات
+                                                پیوسته اهل دنیای موجود طراحی اساسا مورد استفاده قرار گیرد.
+                                            </p>
+                                            <div class="d-flex align-items-center text-end mt-2 text-ltr">
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25">
+                                                    <span class="material-symbols-rounded md-13">
+                                                        device_thermostat
+                                                    </span>
+                                                    -13C
+                                                </span>
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25 mx-1">
+                                                    پیشنویس(موفق)
+                                                </span>
+                                                <span class="badge rounded-pill bg-purple text-body bg-opacity-25">
+                                                    جلاتو
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Option Recipe offcanvas -->
+        <div
+            class="offcanvas offcanvas-bottom full-height"
+            tabindex="-1"
+            id="recipeOffcanvas-option"
+            data-bs-backdrop="static"
+            aria-labelledby="recipeOffcanvas-optionLabel"
+        >
+            <div class="offcanvas-header">
+                <h6 class="offcanvas-header_text text-truncate text-primary">شکلات تلخ</h6>
+
+                <button data-bs-dismiss="offcanvas" aria-label="Close" class="btn rounded-pill">
+                    <span>انجام شد</span>
+                    <span class="btn__ripple"></span>
+                </button>
+            </div>
+            <div class="offcanvas-body">
+                <!-- start Production button -->
+                <div class="d-grid mb-3">
+                    <button class="btn btn-lg btn-purple btn-luxury btn-shadow rounded-4 mb-3">
+                        <span class="me-2">شروع تولید</span>
+                        <span class="material-symbols-rounded">arrow_back_2</span>
+                        <span class="btn-shine"></span>
+                        <span class="highlight"></span>
+                    </button>
+                </div>
+
+                <!-- item list -->
+
+                <div class="list-group mb-4">
+                    <a
+                        href="#"
+                        class="list-group-item"
+                        aria-current="true"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#recipeOffcanvas-option__properties"
+                        aria-controls="recipeOffcanvas-option__properties"
+                    >
+                        <span class="icon material-symbols-rounded bg-gradient-green">settings</span>
+                        <span>پیکربندی</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+
+                    <a
+                        href="#"
+                        class="list-group-item"
+                        aria-current="true"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#edit-recipe"
+                        aria-controls="edir-recipe"
+                    >
+                        <span class="icon material-symbols-rounded bg-gradient-purple">edit</span>
+                        <span>ویرایش دستور</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-red">delete</span>
+                        <span>حذف دستور</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a
+                        href="#"
+                        class="list-group-item"
+                        aria-current="true"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#recipeOffcanvas-option__duplicate"
+                        aria-controls="recipeOffcanvas-option__duplicate"
+                    >
+                        <span class="icon material-symbols-rounded bg-gradient-cyan">content_copy</span>
+                        <span>تکرار دستور</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon bg-gradient-navy material-symbols-rounded">favorite</span>
+                        <span>اضافه به علاقه مندی ها</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-gray">history</span>
+                        <span>تاریخچه تغییرات</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-navy">lock</span>
+                        <span>قفل کردن دستور</span>
+                        <span class="badge text-bg-orange ms-3">جدید</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-pink">print</span>
+                        <span>چاپ دستور</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-violet">share</span>
+                        <span>اشتراک گذاری</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon material-symbols-rounded bg-gradient-mint">support_agent</span>
+                        <span>ارسال جهت مشاوره</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a
+                        href="#"
+                        data-bs-toggle="offcanvas"
+                        data-bs-target="#recipeOffcanvas-option__savetoingrident"
+                        aria-controls="recipeOffcanvas-option__savetoingrident"
+                        class="list-group-item"
+                        aria-current="true"
+                    >
+                        <span class="icon bg-gradient-primary material-symbols-rounded">save</span>
+                        <span>دستور را بعنوان افزودنی ذخیره کنید</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item" aria-current="true">
+                        <span class="icon bg-gradient-yellow material-symbols-rounded">fact_check</span>
+                        <span>حقایق تغذیه</span>
+                        <span class="material-symbols-rounded ms-auto">keyboard_arrow_left</span>
+                    </a>
+                </div>
+
+                <div class="list-group mb-4">
+                    <a href="#" class="list-group-item nothover" aria-current="true">
+                        <span>وزن مخلوط</span>
+                        <span class="ms-auto">1300 گرم</span>
+                    </a>
+                    <a href="#" class="list-group-item nothover" aria-current="true">
+                        <span>افزودنی ها</span>
+                        <span class="ms-auto">7</span>
+                    </a>
+                    <a href="#" class="list-group-item nothover" aria-current="true">
+                        <span>دسته بندی</span>
+                        <span class="ms-auto">جلاتو</span>
+                    </a>
+                    <a href="#" class="list-group-item nothover" aria-current="true">
+                        <span>برچسپ</span>
+                        <span class="ms-auto ps-3 text-truncate">
+                            <span class="badge rounded-pill bg-purple text-body bg-opacity-25">جلاتو</span>
+                            <span class="badge rounded-pill bg-purple text-body bg-opacity-25">وگن</span>
+                            <span class="badge rounded-pill bg-purple text-body bg-opacity-25">-13°C</span>
+                        </span>
+                    </a>
+                </div>
+
+                <div class="list-group">
+                    <a href="#" class="list-group-item nothover" aria-current="true">
+                        <span>هزینه دستور</span>
+                        <span class="ms-auto text-primary">1،500،000 ریال/کیلوگرم</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- # load bootstrap js -->
+        <script src="./assets/js/bootstrap.bundle.min.js"></script>
+        <script src="./assets/js/app.js"></script>
+    </body>
+</html>

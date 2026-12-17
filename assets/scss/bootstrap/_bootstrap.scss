@@ -13206,13 +13206,3 @@ fieldset:disabled .btn {
         display: none !important;
     }
 }
-
-//
-.table-transparent td {
-    background: rgba(0, 0, 0, 0) !important;
-}
-.bg-grad-green-blue {
-    background:
-        linear-gradient(-90deg, #c9e6f6 0%, #d0edd4 100%) border-box,
-        linear-gradient(-135deg, #e8f7ea 0%, #d0edd4 35%, #d4eef9 70%, #c9e6f6 100%) border-box;
-}

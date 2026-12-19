@@ -286,9 +286,13 @@
                             </div>
                             <div class="col-12 col-md-6">
                                 <div class="d-grid d-md-block text-end">
-                                    <button class="btn btn-lg btn-pink btn-luxury btn-shadow rounded-pill">
-                                        <!-- <span class="material-symbols-rounded">add</span> -->
-                                        <span class="material-symbols-rounded">skillet</span>
+                                    <button
+                                        class="btn btn-md btn-pink btn-luxury btn-shadow rounded-pill"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#Modal-New-Recipe"
+                                    >
+                                        <span class="material-symbols-rounded">add</span>
+                                        <!-- <span class="material-symbols-rounded">skillet</span> -->
                                         <span class="ms-2">دستور جدید</span>
                                     </button>
                                 </div>
@@ -425,7 +429,7 @@
                                 data-bs-target="#recipeOffcanvas-option"
                                 aria-controls="recipeOffcanvas-option"
                             >
-                                <div class="list-group app-list-group">
+                                <div class="list-group bg-orange bg-opacity-10 shadow-sm">
                                     <a href="#" class="list-group-item shadow-sm align-items-start">
                                         <span
                                             class="d-flex align-items-center justify-content-center wh64 bg-light bg-opacity-50 flex-shrink-0 rounded-pill me-3"
@@ -470,7 +474,7 @@
                                 data-bs-target="#recipeOffcanvas-option"
                                 aria-controls="recipeOffcanvas-option"
                             >
-                                <div class="list-group app-list-group">
+                                <div class="list-group bg-camel bg-opacity-10 shadow-sm">
                                     <a href="#" class="list-group-item shadow-sm align-items-start">
                                         <span
                                             class="d-flex align-items-center justify-content-center wh64 bg-light bg-opacity-50 flex-shrink-0 rounded-pill me-3"
@@ -515,7 +519,7 @@
                                 data-bs-target="#recipeOffcanvas-option"
                                 aria-controls="recipeOffcanvas-option"
                             >
-                                <div class="list-group app-list-group">
+                                <div class="list-group bg-cyan bg-opacity-10 shadow-sm">
                                     <a href="#" class="list-group-item shadow-sm align-items-start">
                                         <span
                                             class="d-flex align-items-center justify-content-center wh64 bg-light bg-opacity-50 flex-shrink-0 rounded-pill me-3"
@@ -827,7 +831,7 @@
                 </div>
                 <!-- save btn -->
                 <div class="d-flex align-items-center justify-content-between">
-                    <button class="btn btn-purple btn-lg btn-shadow rounded-pill ms-auto">
+                    <button class="btn btn-purple btn-md btn-shadow rounded-pill ms-auto">
                         <span class="material-symbols-rounded me-1">save</span>
                         ذخیره پیکربندی
                     </button>
@@ -1008,6 +1012,56 @@
                                 </div>
                             </div>
                             <div class="col-12 col-md-5 bg-brown">left</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal-New-Recipe -->
+        <div
+            class="modal fade"
+            id="Modal-New-Recipe"
+            tabindex="-1"
+            aria-labelledby="Modal-New-Recipe-Label"
+            aria-hidden="true"
+        >
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <div class="d-flex align-items-center">
+                            <div
+                                class="d-flex align-items-center justify-content-center wh64 bg-light border rounded-3 me-3"
+                            >
+                                <span class="material-symbols-rounded md-42">icecream</span>
+                            </div>
+                            <div>
+                                <h6 class="modal-title mb-1">
+                                    <span>دستور جدید</span>
+                                </h6>
+                                <p class="small text-secondary text-opacity-75">
+                                    نامی برای دستور پخت خود انتخاب کنید و تنظیمات اولیه آن را مشخص کنید.
+                                </p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+                            <span class="material-symbols-rounded">close</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="row g-3 align-items-center">
+                            <div class="col-4 text-end">
+                                <label for="inputPassword6">Password</label>
+                            </div>
+                            <div class="col-8">
+                                <input
+                                    type="text"
+                                    id="inputPassword6"
+                                    class="form-control form-control-lgg border border-secondary border-opacity-10"
+                                    aria-describedby="passwordHelpInline"
+                                />
+                            </div>
                         </div>
                     </div>
                 </div>

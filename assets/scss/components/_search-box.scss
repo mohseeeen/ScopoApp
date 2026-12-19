@@ -1,0 +1,27 @@
+.searchBox {
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-top: 1rem;
+    margin-bottom: 1rem;
+}
+.searchBox .form-control {
+    border-radius: 3rem;
+    padding-right: 3rem;
+    transition: box-shadow 0.2s ease;
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.08),
+        0 2px 6px rgba(0, 0, 0, 0.08);
+}
+.searchBox .form-control:focus {
+    box-shadow:
+        0 2px 4px rgba(0, 0, 0, 0.12),
+        0 6px 12px rgba(0, 0, 0, 0.12);
+}
+.searchBox .form-control::placeholder {
+    color: var(--bs-primary);
+}
+.searchBox .form-control:focus-within + .icon {
+    transition: all 0.3s ease;
+    color: var(--bs-primary);
+}

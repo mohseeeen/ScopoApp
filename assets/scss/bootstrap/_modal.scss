@@ -1,0 +1,38 @@
+.modal {
+}
+// modal
+.modal-fs {
+    --bs-modal-width: calc(100% - 40px);
+}
+.modal-content {
+    border-radius: 1.1rem;
+    background-color: #fdfdfd;
+}
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem;
+    border: 0;
+    color: #0e2b5b;
+    // background-color: red;
+    border-top-right-radius: 1rem;
+    border-top-left-radius: 1rem;
+}
+.modal-header .btn-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #e1e8f2;
+    border-radius: 8px;
+    background: #fdfdfd;
+    color: #657497;
+    opacity: 1;
+    text-shadow: none;
+    box-shadow: none;
+    outline: none;
+}
